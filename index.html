@@ -1994,16 +1994,9 @@ body.shared-mode #btn-clear{ display:none !important; }
 
   function pad2(n) { return (n < 10 ? '0' : '') + n; }
 
-  // 공개 배포 주소(GitHub Pages) — 피클 앱(pickle://) 안에서 열어도 공유 문구에 클릭되는 링크가 박히도록
+  // 공개 배포 주소(GitHub Pages) — 피클 앱·미니앱 WebView 어디서 열어도 항상 /saju-2027/ 공개 링크로 생성
   var PUBLIC_URL = 'https://aykwon74.github.io/saju-2027/';
   function shareUrlBase() {
-    var p = location.protocol;
-    if (p === 'http:' || p === 'https:') {
-      var host = (location.hostname || '').toLowerCase();
-      // 공개 웹(깃허브 페이지 등)에서 열었으면 지금 주소를 그대로, 앱 내부 미리보기(localhost 등)면 공개 주소로
-      if (host === 'localhost' || host === '127.0.0.1' || host === '[::1]' || host === '') return PUBLIC_URL;
-      return location.href.split('#')[0].split('?')[0] || PUBLIC_URL;
-    }
     return PUBLIC_URL;
   }
   function buildShareText(res) {
