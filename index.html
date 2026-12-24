@@ -3273,7 +3273,7 @@ body.shared-mode #btn-clear{ display:none !important; }
 
   /* ── 공식 Kakao JavaScript SDK (카카오톡 친구 선택창 + 피드 카드) ── */
   var KAKAO_JS_KEY = '93b7ac46439937822bf18327ad906b0a';
-  var KAKAO_OG_IMAGE = 'https://aykwon74.github.io/saju-2027/og-image.png';
+  var KAKAO_OG_IMAGE = 'https://aykwon74.github.io/saju-2027/kakao-thumb.png?v=2';
   function ensureKakao() {
     if (!window.Kakao) return false;
     if (!window.Kakao.isInitialized()) {
@@ -3293,6 +3293,8 @@ body.shared-mode #btn-clear{ display:none !important; }
           title: opts.title,
           description: opts.desc || '',
           imageUrl: KAKAO_OG_IMAGE,
+          imageWidth: 800,
+          imageHeight: 800,
           link: { mobileWebUrl: opts.url, webUrl: opts.url }
         },
         buttons: [
