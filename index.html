@@ -907,55 +907,7 @@ button, input, select, textarea{ font-family:inherit; }
         </footer>
       </article>
 
-      <!-- 2) 주변에 누가 내 귀인일까? -->
-      <section class="card chem-card" id="chem-card" aria-labelledby="chem-title">
-        <header class="chem-head">
-          <p class="sec-lbl">주변에 누가 내 귀인일까?</p>
-          <h2 id="chem-title">2027년, 나와 잘 맞는 사람은 <em>누구일까?</em></h2>
-          <p>이름과 생년월일만 넣으면 2027년 케미 점수와 위치가 한 화면에 찍혀요. 가족·친구·동료를 톡톡 넣어 보세요.</p>
-          <p class="chem-me" id="chem-me"></p>
-          <p class="chem-invite" id="chem-invite" hidden></p>
-          <p class="chem-zodiac" id="chem-zodiac" hidden></p>
-        </header>
-        <div class="chem-map" id="chem-map"></div>
-        <ul class="chem-legend" aria-label="점 색상 안내">
-          <li><i class="lg-gold"></i>80점+ 황금귀인</li>
-          <li><i class="lg-red"></i>63점+ 찰떡 파트너</li>
-          <li><i class="lg-blue"></i>45점+ 편안한 인연</li>
-          <li><i class="lg-gray"></i>그 외</li>
-        </ul>
-        <p class="chem-empty" id="chem-empty">아직 지인이 없어요. 아래 <b>+ 지인 추가</b>를 눌러 가족·친구·동료와의 2027 케미를 비교해 보세요.</p>
-        <div class="chem-list" id="chem-list"></div>
-        <div class="chem-actions">
-          <button type="button" class="btn btn-line btn-big" id="btn-add-friend">
-            <span class="btn-stack">
-              <b>+ 지인·가족·동료 추가</b>
-              <small>애칭 + 생년월일만 넣으면 바로 비교돼요</small>
-            </span>
-          </button>
-        </div>
-
-        <!-- 카톡 공유 CTA: 누가 귀인인지 물어보는 버튼 -->
-        <div class="kakao-cta" id="kakao-cta">
-          <p class="kakao-cta-title">내 2027 귀인, 혹시 너일지도 몰라 💌</p>
-          <p class="kakao-cta-sub">부담 없이 툭 보내 두면, 상대방이 생년월일 넣는 순간 둘의 케미가 바로 나와요</p>
-          <div class="msg-tabs" role="group" aria-label="누구에게 보낼지 골라 보세요">
-            <button type="button" class="msg-tab" data-msg="friend" aria-pressed="true">💛 친구·지인</button>
-            <button type="button" class="msg-tab" data-msg="work" aria-pressed="false">😊 직장·동료</button>
-            <button type="button" class="msg-tab" data-msg="family" aria-pressed="false">💌 가족·연인</button>
-          </div>
-          <p class="msg-preview" id="chem-msg-preview" aria-live="polite"></p>
-          <button type="button" class="btn btn-kakao btn-big" id="btn-kakao-chem">
-            <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="#191919" d="M12 3.2c-5.1 0-9.2 3.2-9.2 7.2 0 2.6 1.7 4.8 4.3 6.1-.2.8-.7 2.7-.8 3.1-.1.5.2.5.5.3.2-.1 2.7-1.8 3.8-2.6.5.1.9.1 1.4.1 5.1 0 9.2-3.2 9.2-7.1S17.1 3.2 12 3.2z"/></svg>
-            <span class="btn-stack"><b>카카오톡으로 친구한테 물어보기</b></span>
-          </button>
-          <div class="kakao-link-row">
-            <button type="button" class="btn-link-copy" id="btn-copy-link">링크만 복사하기</button>
-          </div>
-        </div>
-      </section>
-
-      <!-- 3) 다정하게 풀어 읽는 2027 운세 -->
+      <!-- 2) 다정하게 풀어 읽는 2027 운세 -->
       <section class="card story-card" id="story-card" aria-labelledby="story-title">
         <header class="card-head">
           <p class="sec-lbl">다정하게 풀어 읽는 2027 운세</p>
@@ -1017,7 +969,7 @@ button, input, select, textarea{ font-family:inherit; }
         </div>
       </section>
 
-      <!-- 4) 1~12월 월별 운세 -->
+      <!-- 3) 1~12월 월별 운세 -->
       <section class="card months-card" id="months-card" aria-labelledby="months-title">
         <header class="months-head">
           <p class="sec-lbl">1~12월 월별 운세</p>
@@ -1027,6 +979,54 @@ button, input, select, textarea{ font-family:inherit; }
         <div class="mh-row" id="month-highlights"></div>
         <div class="months-chart" id="months-chart" role="img" aria-label="2027년 1~12월 월별 운세 흐름 그래프"></div>
         <div class="month-list" id="month-list"></div>
+      </section>
+
+      <!-- 4) 주변에 누가 내 귀인일까? -->
+      <section class="card chem-card" id="chem-card" aria-labelledby="chem-title">
+        <header class="chem-head">
+          <p class="sec-lbl">주변에 누가 내 귀인일까?</p>
+          <h2 id="chem-title">2027년, 나와 잘 맞는 사람은 <em>누구일까?</em></h2>
+          <p>이름과 생년월일만 넣으면 2027년 케미 점수와 위치가 한 화면에 찍혀요. 가족·친구·동료를 톡톡 넣어 보세요.</p>
+          <p class="chem-me" id="chem-me"></p>
+          <p class="chem-invite" id="chem-invite" hidden></p>
+          <p class="chem-zodiac" id="chem-zodiac" hidden></p>
+        </header>
+        <div class="chem-map" id="chem-map"></div>
+        <ul class="chem-legend" aria-label="점 색상 안내">
+          <li><i class="lg-gold"></i>80점+ 황금귀인</li>
+          <li><i class="lg-red"></i>63점+ 찰떡 파트너</li>
+          <li><i class="lg-blue"></i>45점+ 편안한 인연</li>
+          <li><i class="lg-gray"></i>그 외</li>
+        </ul>
+        <p class="chem-empty" id="chem-empty">아직 지인이 없어요. 아래 <b>+ 지인 추가</b>를 눌러 가족·친구·동료와의 2027 케미를 비교해 보세요.</p>
+        <div class="chem-list" id="chem-list"></div>
+        <div class="chem-actions">
+          <button type="button" class="btn btn-line btn-big" id="btn-add-friend">
+            <span class="btn-stack">
+              <b>+ 지인·가족·동료 추가</b>
+              <small>애칭 + 생년월일만 넣으면 바로 비교돼요</small>
+            </span>
+          </button>
+        </div>
+
+        <!-- 카톡 공유 CTA: 누가 귀인인지 물어보는 버튼 -->
+        <div class="kakao-cta" id="kakao-cta">
+          <p class="kakao-cta-title">내 2027 귀인, 혹시 너일지도 몰라 💌</p>
+          <p class="kakao-cta-sub">부담 없이 툭 보내 두면, 상대방이 생년월일 넣는 순간 둘의 케미가 바로 나와요</p>
+          <div class="msg-tabs" role="group" aria-label="누구에게 보낼지 골라 보세요">
+            <button type="button" class="msg-tab" data-msg="friend" aria-pressed="true">💛 친구·지인</button>
+            <button type="button" class="msg-tab" data-msg="work" aria-pressed="false">😊 직장·동료</button>
+            <button type="button" class="msg-tab" data-msg="family" aria-pressed="false">💌 가족·연인</button>
+          </div>
+          <p class="msg-preview" id="chem-msg-preview" aria-live="polite"></p>
+          <button type="button" class="btn btn-kakao btn-big" id="btn-kakao-chem">
+            <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="#191919" d="M12 3.2c-5.1 0-9.2 3.2-9.2 7.2 0 2.6 1.7 4.8 4.3 6.1-.2.8-.7 2.7-.8 3.1-.1.5.2.5.5.3.2-.1 2.7-1.8 3.8-2.6.5.1.9.1 1.4.1 5.1 0 9.2-3.2 9.2-7.1S17.1 3.2 12 3.2z"/></svg>
+            <span class="btn-stack"><b>카카오톡으로 친구한테 물어보기</b></span>
+          </button>
+          <div class="kakao-link-row">
+            <button type="button" class="btn-link-copy" id="btn-copy-link">링크만 복사하기</button>
+          </div>
+        </div>
       </section>
 
       <div class="result-actions">
