@@ -683,6 +683,77 @@ button, input, select, textarea{ font-family:inherit; }
 }
 .toast.show{ opacity:1; transform:translate(-50%, 0); }
 
+/* ── 저장된 내 사주 카드 · 결과 툴바 · 공유 결과 배너 ── */
+.saved-card{
+  padding:15px 15px 14px;
+  background:linear-gradient(160deg, var(--sage-soft), #F8FCF8 70%);
+  border-color:#CFE0D3;
+  display:flex; flex-direction:column; gap:10px;
+}
+.saved-head{ display:flex; flex-direction:column; gap:2px; min-width:0; }
+.saved-kicker{ margin:0; font-size:12px; font-weight:800; color:var(--sage); letter-spacing:.01em; }
+.saved-main{ margin:0; font-size:13px; font-weight:600; color:var(--sub); line-height:1.45; overflow-wrap:anywhere; }
+.saved-main b{ font-family:"Jua", "Pretendard Variable", "Pretendard", sans-serif; font-weight:400; font-size:18px; color:var(--ink); }
+.saved-actions{ display:flex; flex-direction:column; gap:8px; }
+
+.result-toolbar{ display:flex; align-items:center; gap:6px; margin:-2px 2px -6px; min-height:44px; }
+.rt-saved{ margin-right:auto; font-size:12px; font-weight:700; color:var(--sage); letter-spacing:.005em; }
+.rt-btn{
+  appearance:none; -webkit-appearance:none; cursor:pointer; touch-action:manipulation;
+  min-height:44px; padding:0 12px; border-radius:999px;
+  border:1px solid var(--line); background:var(--card-cream); color:var(--sub);
+  font-size:12.5px; font-weight:700; line-height:1; white-space:nowrap;
+}
+.rt-btn:active{ transform:scale(.97); }
+.rt-btn:focus-visible{ outline:3px solid var(--sage); outline-offset:2px; }
+.rt-btn-danger{ color:#8F2C48; border-color:#F0B5C3; background:#FFF6F8; }
+
+.share-privacy-note{ margin:-2px 0 4px; text-align:center; font-size:11.5px; line-height:1.5; color:var(--sub); }
+
+.shared-banner{
+  padding:16px 16px 15px;
+  background:linear-gradient(160deg, var(--pink-soft), #FFF8FA 55%, var(--lav));
+  border-color:#EFCAD4;
+  display:flex; flex-direction:column; gap:8px;
+}
+.sb-line{
+  margin:0; font-family:"Jua", "Pretendard Variable", "Pretendard", sans-serif; font-weight:400;
+  font-size:20px; line-height:1.4; color:var(--ink); letter-spacing:-.005em;
+}
+.sb-line b{ color:var(--pink-deep); font-weight:400; }
+.sb-sub{ margin:0; font-size:12.5px; line-height:1.6; color:var(--sub); font-weight:600; }
+.sb-sub b{ color:var(--ink); font-weight:800; }
+.sb-cta{ margin-top:2px; }
+.sb-cta-name{ font-weight:inherit; }
+.sb-cta-label{ display:inline-block; text-align:center; line-height:1.35; }
+
+.shared-cta-box{
+  margin-top:16px; padding:16px 14px 14px; border-radius:20px;
+  background:linear-gradient(165deg, #FFF3C4, #FFFAE6 58%, #FBEFF2);
+  border:1.5px solid #F0D67A;
+  display:flex; flex-direction:column; gap:8px;
+}
+.shared-cta-title{
+  margin:0; font-family:"Jua", "Pretendard Variable", "Pretendard", sans-serif; font-weight:400;
+  font-size:20px; line-height:1.38; color:var(--ink); text-align:center; letter-spacing:-.01em;
+}
+.shared-cta-title b{ color:var(--sage); font-weight:400; }
+.shared-cta-sub{ margin:0 0 4px; font-size:12.5px; line-height:1.62; color:var(--sub); text-align:center; }
+.shared-cta-sub b{ color:var(--ink); font-weight:800; }
+.shared-cta-bottom{ display:flex; flex-direction:column; margin-top:2px; }
+
+/* 타인 공유 결과(?res=) 모드에서 내 입력·귀인 관리 UI는 숨긴다 */
+body.shared-mode .chem-map,
+body.shared-mode .chem-legend,
+body.shared-mode .chem-empty,
+body.shared-mode .chem-list,
+body.shared-mode .chem-actions,
+body.shared-mode #chem-me,
+body.shared-mode #kakao-cta,
+body.shared-mode .fab-share,
+body.shared-mode #btn-again,
+body.shared-mode #btn-clear{ display:none !important; }
+
 @media (min-width: 640px){
   .overlay{ align-items:center; }
   .modal{ padding:26px 24px 22px; }
@@ -795,6 +866,17 @@ button, input, select, textarea{ font-family:inherit; }
           <p class="iv-sub">내 생년월일만 넣으면 둘의 케미 점수와 포지션 맵이 바로 그려져요.</p>
         </div>
 
+        <div class="saved-card card" id="saved-card" hidden>
+          <div class="saved-head">
+            <p class="saved-kicker">💾 저장된 내 사주</p>
+            <p class="saved-main"><b id="saved-name">나</b> · <span id="saved-meta"></span></p>
+          </div>
+          <div class="saved-actions">
+            <button type="button" class="btn btn-primary btn-big" id="btn-saved-view">저장된 내 사주 바로 보기</button>
+            <button type="button" class="btn btn-line" id="btn-saved-new">새로 입력하기</button>
+          </div>
+        </div>
+
         <form class="card form-card" id="fortune-form" novalidate autocomplete="off">
           <h2 class="card-h">내 생년월일 넣기</h2>
 
@@ -841,7 +923,7 @@ button, input, select, textarea{ font-family:inherit; }
             </div>
           </fieldset>
 
-          <p class="form-note">양력 기준 · 입춘(2월 4일경) 절입을 반영해 띠와 사주를 계산해요. 입력한 정보는 이 탭의 임시 저장소에만 머물고, 어디로도 전송·보관되지 않아요.</p>
+          <p class="form-note">양력 기준 · 입춘(2월 4일경) 절입을 반영해 띠와 사주를 계산해요. 입력한 정보는 이 기기의 브라우저에만 저장되고 어디로도 전송되지 않아요(결과 화면의 '내 정보 지우기'로 언제든 삭제).</p>
           <p class="form-error" id="form-error" role="alert" aria-live="polite" hidden></p>
 
           <div class="form-actions">
@@ -857,6 +939,20 @@ button, input, select, textarea{ font-family:inherit; }
   <!-- ══════════ 결과 화면 ══════════ -->
   <section id="screen-result" class="screen" aria-label="2027 신년사주 결과" hidden>
     <div class="result-layout">
+
+      <!-- 0) 공유 결과 배너 (타인 공유 링크 ?res= / ?r= 로 열었을 때만) -->
+      <div class="shared-banner card" id="shared-banner" hidden>
+        <p class="sb-line">💌 <b id="sb-name-top">친구</b>님이 공유한 2027 신년사주 결과예요</p>
+        <p class="sb-sub">아래로 내려 2027 운세와 귀인 띠를 구경하고, 나도 내 사주로 <b id="sb-name-sub">친구</b>님과의 귀인 궁합을 확인해 보세요.</p>
+        <button type="button" class="btn btn-primary btn-big sb-cta" id="sb-cta-top"><span class="sb-cta-label">나도 내 2027 사주 보고 <span class="sb-cta-name">친구</span>님과 귀인 궁합 보기</span></button>
+      </div>
+
+      <!-- 내 사주 관리 툴바 (저장된 내 사주가 있을 때) -->
+      <div class="result-toolbar" id="result-toolbar">
+        <span class="rt-saved" id="rt-saved">💾 내 사주 저장됨</span>
+        <button type="button" class="rt-btn" id="btn-edit-profile">정보 수정하기</button>
+        <button type="button" class="rt-btn rt-btn-danger" id="btn-delete-profile">내 정보 지우기</button>
+      </div>
 
       <!-- 1) 나의 2027 요약 카드 -->
       <article class="card fortune-card" id="fortune-card" aria-label="2027 신년사주 요약 카드">
@@ -1031,6 +1127,13 @@ button, input, select, textarea{ font-family:inherit; }
             <button type="button" class="btn-link-copy" id="btn-copy-link">링크만 복사하기</button>
           </div>
         </div>
+
+        <!-- 공유 결과 페이지 전용 CTA (타인 공유 링크로 열었을 때만) -->
+        <div class="shared-cta-box" id="shared-cta-box" hidden>
+          <p class="shared-cta-title">지금 보는 건 <b class="sb-cta-name">친구</b>님의 2027 귀인 자리예요</p>
+          <p class="shared-cta-sub">내 생년월일만 넣으면 나와 <b class="sb-cta-name">친구</b>님이 2027년에 얼마나 잘 맞는지 케미 점수와 포지션 맵으로 바로 보여드려요.</p>
+          <button type="button" class="btn btn-primary btn-big shared-cta-btn" id="sb-cta-chem"><span class="sb-cta-label">나도 내 2027 사주 보고 <span class="sb-cta-name">친구</span>님과 귀인 궁합 보기</span></button>
+        </div>
       </section>
 
       <div class="result-actions">
@@ -1038,8 +1141,19 @@ button, input, select, textarea{ font-family:inherit; }
           <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="10.5" x2="15.4" y2="6.5"/><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/></svg>
           <span class="btn-stack"><b>내 2027 운세 결과 공유하기</b><small>한 줄 요약과 띠별 풀이가 함께 전해져요</small></span>
         </button>
+        <p class="share-privacy-note">공유 링크엔 이름과 생년월일이 포함돼요 · 닉네임으로도 가능</p>
         <button type="button" class="btn btn-line" id="btn-again">가족·친구 생년월일로 다시 보기</button>
         <button type="button" class="btn btn-text" id="btn-clear">내 입력 지우기</button>
+      </div>
+
+      <!-- 공유 결과 하단 CTA (타인 공유 링크로 열었을 때만) -->
+      <div class="shared-cta-bottom" id="shared-cta-bottom" hidden>
+        <button type="button" class="btn btn-primary btn-big shared-cta-btn" id="sb-cta-bottom">
+          <span class="btn-stack">
+            <b>나도 내 2027 사주 보고 <span class="sb-cta-name">친구</span>님과 귀인 궁합 보기</b>
+            <small>내 생년월일만 넣으면 10초 만에 둘의 2027 케미가 찍혀요</small>
+          </span>
+        </button>
       </div>
     </div>
 
@@ -1893,7 +2007,7 @@ button, input, select, textarea{ font-family:inherit; }
     return PUBLIC_URL;
   }
   function buildShareText(res) {
-    var url = shareUrlBase();
+    var url = buildResUrl(res);
     var ownerLabel = res.inp.name ? res.inp.name + '님의 2027 한 줄: ' : '내 2027 한 줄: ';
     var lines = [
       '🔮 2027 신년사주 · 내 귀인 찾기',
@@ -1901,6 +2015,7 @@ button, input, select, textarea{ font-family:inherit; }
       '#' + res.badges.join(' #'),
       (res.nicknameEmoji ? res.nicknameEmoji + ' ' : '') + res.nickname + ' · ' + res.relEasy,
       '1~12월 월별 운세와 주변 귀인 케미까지 무료로 볼 수 있어요.',
+      '아래 링크를 누르면 이 2027 신년사주 결과가 그대로 열려요.',
       url
     ];
     return lines.filter(Boolean).join('\n');
@@ -1944,6 +2059,113 @@ button, input, select, textarea{ font-family:inherit; }
   }
 
 
+  /* ── 내 사주 저장(localStorage) · 결과 페이지 공유(?res= / ?r=) ── */
+  var SAVED_KEY = 'saju2027_saved_profile_v1';
+  function b64urlEncode(str) {
+    var utf = unescape(encodeURIComponent(str));
+    return btoa(utf).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+  function b64urlDecode(s) {
+    s = String(s || '').replace(/-/g, '+').replace(/_/g, '/');
+    while (s.length % 4) s += '=';
+    var bin = atob(s);
+    try { return decodeURIComponent(escape(bin)); } catch (e) { return bin; }
+  }
+  // 저장·공유에 쓰는 프로필 모양: { name, cal, birth, hour, gender }
+  function profilePayload(inp) {
+    return {
+      name: (inp.name || '').slice(0, 12),
+      cal: '양력',
+      birth: inp.y + '-' + pad2(inp.m) + '-' + pad2(inp.d),
+      hour: (inp.hour === null || inp.hour === undefined) ? null : inp.hour,
+      gender: inp.gender || ''
+    };
+  }
+  function normalizeProfile(data) {
+    if (!data || typeof data !== 'object') return null;
+    var y, mo, d;
+    var birth = typeof data.birth === 'string' ? data.birth : '';
+    var m = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(birth);
+    if (m) { y = +m[1]; mo = +m[2]; d = +m[3]; }
+    else if (data.y && data.m && data.d) { y = +data.y; mo = +data.m; d = +data.d; }
+    else return null;
+    if (y < 1930 || y > 2026 || mo < 1 || mo > 12 || d < 1 || d > daysInMonth(y, mo)) return null;
+    var hour = null;
+    if (data.hour !== null && data.hour !== undefined && data.hour !== '' && data.hour !== 'unknown') {
+      hour = parseInt(data.hour, 10);
+      if (isNaN(hour) || hour < 0 || hour > 11) return null;
+    }
+    return {
+      name: typeof data.name === 'string' ? data.name.trim().slice(0, 12) : '',
+      cal: data.cal === '음력' ? '음력' : '양력',
+      birth: y + '-' + pad2(mo) + '-' + pad2(d),
+      y: y, m: mo, d: d,
+      hour: hour,
+      gender: (data.gender === '여' || data.gender === '남') ? data.gender : ''
+    };
+  }
+  function encodeResPayload(inp) {
+    return b64urlEncode(JSON.stringify(profilePayload(inp)));
+  }
+  function decodeResPayload(raw) {
+    if (raw === null || raw === undefined || raw === '') return null;
+    var txt = String(raw);
+    try { txt = decodeURIComponent(txt); } catch (e) {}
+    var trimmed = txt.trim();
+    var data = null;
+    if (trimmed.charAt(0) === '{') {
+      try { data = JSON.parse(trimmed); } catch (e) { data = null; }
+    }
+    if (!data) {
+      try { data = JSON.parse(b64urlDecode(trimmed)); } catch (e) { data = null; }
+    }
+    return normalizeProfile(data);
+  }
+  function payloadToInp(p) {
+    return { name: p.name || '', y: p.y, m: p.m, d: p.d, hour: p.hour, hourRaw: p.hour === null ? 'unknown' : String(p.hour), gender: p.gender || '' };
+  }
+  function buildResUrl(res) {
+    var base = shareUrlBase();
+    if (!base) return '';
+    return base + '?res=' + encodeResPayload(res.inp);
+  }
+  function getSearchParam(name) {
+    var s = location.search || '';
+    if (s.charAt(0) === '?') s = s.slice(1);
+    if (!s) return null;
+    var parts = s.split('&');
+    for (var i = 0; i < parts.length; i++) {
+      var eq = parts[i].indexOf('=');
+      var k = eq < 0 ? parts[i] : parts[i].slice(0, eq);
+      var key;
+      try { key = decodeURIComponent(k); } catch (e) { key = k; }
+      if (key === name) return eq < 0 ? '' : parts[i].slice(eq + 1);
+    }
+    return null;
+  }
+  function readSharedResult() {
+    var raw = getSearchParam('res');
+    if (raw === null || raw === '') raw = getSearchParam('r');
+    if (raw === null || raw === '') return null;
+    return decodeResPayload(raw);
+  }
+  function readSavedProfile() {
+    try {
+      var raw = localStorage.getItem(SAVED_KEY);
+      if (!raw) return null;
+      return normalizeProfile(JSON.parse(raw));
+    } catch (e) { return null; }
+  }
+  function saveProfileFromInput(inp) {
+    try {
+      localStorage.setItem(SAVED_KEY, JSON.stringify(profilePayload(inp)));
+      return true;
+    } catch (e) { return false; }
+  }
+  function clearSavedProfile() {
+    try { localStorage.removeItem(SAVED_KEY); } catch (e) {}
+  }
+
   /* ══════════ 6. 화면·입력 상태 ══════════ */
   var SESSION_KEY = 'fortune2027:session:v2';
   function blankState() {
@@ -1953,6 +2175,9 @@ button, input, select, textarea{ font-family:inherit; }
   var currentRes = null;
   var currentItems = [];
   var msgStyle = 'friend'; // 카톡 공유 문구 3종 중 고른 것
+  var sharedView = false;   // 타인 공유 결과(?res=)로 열린 상태인지
+  var sharedName = '';      // 공유한 사람 이름
+  var savedCardDismissed = false; // '새로 입력하기'를 눌러 저장 카드를 잠시 닫았는지
   var EXAMPLE_FRIENDS = [
     { id: 'ex1', name: '지수', y: 1978, m: 2, d: 23 },
     { id: 'ex2', name: '수진', y: 1996, m: 10, d: 14 },
@@ -2090,6 +2315,37 @@ button, input, select, textarea{ font-family:inherit; }
     hourSel.value = state.hour === 'unknown' || state.hour === '' || state.hour === null ? 'unknown' : String(state.hour);
     if (hourSel.value === '' || hourSel.selectedIndex === -1) hourSel.value = 'unknown';
     setGenderInUI(state.gender || '');
+  }
+
+  function savedMetaText(p) {
+    var hourText = p.hour === null ? '시간 모름' : HOURS[p.hour].k + ' (' + HOURS[p.hour].range + ')';
+    return p.y + '.' + pad2(p.m) + '.' + pad2(p.d) + ' · ' + hourText + (p.gender ? ' · ' + p.gender + '성' : '');
+  }
+  function applySavedProfileToState(p) {
+    if (!p) return;
+    state.name = p.name || '';
+    state.y = p.y; state.m = p.m; state.d = p.d;
+    state.hour = p.hour === null ? 'unknown' : String(p.hour);
+    state.gender = p.gender || '';
+    state.example = false;
+  }
+  function updateSavedCard() {
+    var card = $('saved-card');
+    if (!card) return;
+    var saved = savedCardDismissed ? null : readSavedProfile();
+    if (!saved) { card.hidden = true; return; }
+    $('saved-name').textContent = saved.name || '내 사주';
+    $('saved-meta').textContent = savedMetaText(saved);
+    var btn = $('btn-saved-view');
+    if (btn) btn.textContent = state.invite ? ('저장된 내 사주로 ' + state.invite.name + '님과 귀인 궁합 보기') : '저장된 내 사주 바로 보기';
+    card.hidden = false;
+  }
+  function updateResultToolbar() {
+    var bar = $('result-toolbar');
+    if (!bar) return;
+    bar.hidden = !!sharedView;
+    var lbl = $('rt-saved');
+    if (lbl) lbl.hidden = !!state.example || !readSavedProfile();
   }
 
   function readForm() {
@@ -2426,6 +2682,7 @@ button, input, select, textarea{ font-family:inherit; }
   /* ── 귀인 & 케미 포지션 맵 ── */
   function chemItems(res) {
     var items = [];
+    if (sharedView) return items;
     state.friends.forEach(function (f) {
       var prof = friendProfile(f);
       if (!prof) return;
@@ -2615,7 +2872,7 @@ button, input, select, textarea{ font-family:inherit; }
     meBox.appendChild(document.createTextNode(' (' + res.ilganEasy + ' · ' + res.zodiacAnimal + '띠) — 내 사주를 중심으로 지인들의 위치가 찍혀요'));
 
     var invBox = $('chem-invite');
-    if (state.invite && !state.example) {
+    if (state.invite && !state.example && !sharedView) {
       invBox.textContent = '';
       var ib = document.createElement('b');
       ib.textContent = state.invite.name + '님';
@@ -2713,11 +2970,11 @@ button, input, select, textarea{ font-family:inherit; }
 
   function renderResult(res) {
     currentRes = res;
-    if (!state.example) ensureInviteFriend();
+    if (!state.example && !sharedView) ensureInviteFriend();
     $('r-name').textContent = res.displayName;
     $('r-name-tail').textContent = res.nameTail;
     $('r-meta').textContent = res.metaText;
-    $('r-example').hidden = !state.example;
+    $('r-example').hidden = !(state.example && !sharedView);
 
     $('r-nick-emoji').textContent = res.nicknameEmoji;
     $('r-nickname').textContent = res.nickname;
@@ -2739,6 +2996,7 @@ button, input, select, textarea{ font-family:inherit; }
     renderMonths(res);
     renderChem(res);
     updateShareUI();
+    applySharedModeUI();
 
     // 등장 애니메이션 다시 재생
     var card = $('fortune-card');
@@ -2763,6 +3021,8 @@ button, input, select, textarea{ font-family:inherit; }
     state.example = false;
     syncStateFromForm();
     state.example = false;
+    savedCardDismissed = false;
+    saveProfileFromInput(v.value); // 내 사주 입력값을 이 기기(localStorage)에 자동 저장
     var res = analyze(v.value);
     goResult(res, true);
   }
@@ -2789,15 +3049,43 @@ button, input, select, textarea{ font-family:inherit; }
   }
 
   function goBackToForm() {
+    savedCardDismissed = false;
     switchScreen('input');
+    updateInviteBanner();
+    updateSavedCard();
     persist();
     window.scrollTo(0, 0);
     var title = $('hero-title');
     if (title && title.focus) { try { title.focus({ preventScroll: true }); } catch (e) {} }
   }
 
+  function viewSavedProfile() {
+    var saved = readSavedProfile();
+    if (!saved) { updateSavedCard(); return; }
+    clearError();
+    state.friends = state.friends.filter(function (f) { return String(f.id).indexOf('ex') !== 0; });
+    applySavedProfileToState(saved);
+    populateFormFromState();
+    state.example = false;
+    savedCardDismissed = false;
+    goResult(analyze(payloadToInp(saved)), true);
+  }
+
+  function startNewInput() {
+    savedCardDismissed = true;
+    state.name = ''; state.y = ''; state.m = ''; state.d = '';
+    state.hour = 'unknown'; state.gender = ''; state.example = false;
+    populateFormFromState();
+    clearError();
+    updateSavedCard();
+    persist();
+    try { nameInput.focus(); } catch (e) {}
+  }
+
   function clearAll() {
     try { sessionStorage.removeItem(SESSION_KEY); } catch (e) {}
+    clearSavedProfile();
+    savedCardDismissed = false;
     currentRes = null;
     currentItems = [];
     state = blankState();
@@ -2810,9 +3098,76 @@ button, input, select, textarea{ font-family:inherit; }
     setGenderInUI('');
     clearError();
     updateInviteBanner();
+    updateSavedCard();
     switchScreen('input');
     window.scrollTo(0, 0);
-    showToast('입력한 정보를 지웠어요');
+    showToast('저장된 내 정보를 지웠어요');
+  }
+
+  /* ══════════ 8.5. 저장된 내 사주 · 공유 결과(?res=) ══════════ */
+  function setSharedName(name) {
+    sharedName = name || '친구';
+    var nodes = document.querySelectorAll('.sb-cta-name');
+    for (var i = 0; i < nodes.length; i++) nodes[i].textContent = sharedName;
+    var t = $('sb-name-top'); if (t) t.textContent = sharedName;
+    var s = $('sb-name-sub'); if (s) s.textContent = sharedName;
+  }
+
+  function applySharedModeUI() {
+    var on = !!sharedView;
+    if (document.body) document.body.classList.toggle('shared-mode', on);
+    ['shared-banner', 'shared-cta-box', 'shared-cta-bottom'].forEach(function (id) {
+      var n = $(id); if (n) n.hidden = !on;
+    });
+    setSharedName(sharedName || '친구');
+    var shareB = $('btn-share') && $('btn-share').querySelector('b');
+    if (shareB) shareB.textContent = on ? ((sharedName || '친구') + '님의 2027 사주 결과 공유하기') : '내 2027 운세 결과 공유하기';
+    updateResultToolbar();
+  }
+
+  // 타인 공유 링크(?res=)로 열었을 때: 공유한 사람의 결과를 그리되 내 저장 정보는 건드리지 않는다
+  function enterSharedMode(shared) {
+    sharedView = true;
+    var inp = payloadToInp(shared);
+    var res = analyze(inp);
+    setSharedName(shared.name || '친구');
+    if (document.body) document.body.classList.add('shared-mode');
+    renderResult(res);
+    switchScreen('result');
+    applySharedModeUI();
+    try { document.title = (shared.name ? shared.name + '님의 ' : '') + '2027 신년사주 결과 · 내 귀인 찾기'; } catch (e) {}
+    window.scrollTo(0, 0);
+  }
+
+  // 공유 결과 페이지 CTA: 내 사주 입력/저장 화면으로 이동하고 기존 ?ref= 초대 로직으로 둘의 케미를 연결
+  function startMyResultFromShared() {
+    if (!sharedView || !currentRes) return;
+    var sharedRes = currentRes;
+    var nm = (sharedRes.inp.name || '').trim() || '친구';
+    var code = chemCode(sharedRes.profile);
+    state.invite = { name: nm.replace(/~/g, '').slice(0, 12) || '친구', code: code };
+    state.friends = state.friends.filter(function (f) { return !f.invited; });
+    sharedView = false;
+    applySharedModeUI();
+    try {
+      var pageBase = (location.protocol === 'http:' || location.protocol === 'https:') ? location.href.split('#')[0].split('?')[0] : '';
+      if (pageBase && history.replaceState) history.replaceState(null, '', pageBase + '?ref=' + encodeURIComponent(state.invite.name + '~' + code));
+    } catch (e) {}
+    try { document.title = '2027 신년사주 · 내 귀인 찾기'; } catch (e) {}
+    var saved = readSavedProfile();
+    state.example = false;
+    if (saved) applySavedProfileToState(saved);
+    else if (state.y && state.m && state.d) {
+      // 이전 세션에 남은 내 입력값이 있으면 그대로 둔다
+    }
+    savedCardDismissed = false;
+    populateFormFromState();
+    updateInviteBanner();
+    updateSavedCard();
+    switchScreen('input');
+    persist();
+    window.scrollTo(0, 0);
+    showToast(saved ? ('저장된 내 사주로 ' + state.invite.name + '님과의 케미를 바로 볼 수 있어요') : (state.invite.name + '님과의 귀인 케미를 보려면 내 생년월일을 넣어 주세요'));
   }
 
   /* ══════════ 8. 지인 추가 모달 ══════════ */
@@ -2919,8 +3274,8 @@ button, input, select, textarea{ font-family:inherit; }
 
   function handleShare() {
     if (!currentRes) return;
-    if (shareWithKakao()) { showToast('카카오톡 친구 선택창을 열었어요'); return; }
-    shareOrCopy(currentRes.shareText, '복사 완료! 카톡에 붙여넣어 친구에게 보내 보세요');
+    if (shareResultWithKakao()) { showToast('카카오톡 친구 선택창을 열었어요'); return; }
+    shareOrCopy(currentRes.shareText, '공유 링크가 복사됐어요! 친구에게 보내 보세요');
   }
 
   /* ── 공식 Kakao JavaScript SDK (카카오톡 친구 선택창 + 피드 카드) ── */
@@ -2934,29 +3289,54 @@ button, input, select, textarea{ font-family:inherit; }
     return window.Kakao.isInitialized();
   }
   // 공개 웹에서 공식 SDK가 준비돼 있을 때만 카톡 피드 카드로 공유. 실패하면 false를 돌려 기존 폴백으로 넘긴다.
-  function shareWithKakao() {
-    if (!currentRes) return false;
+  function kakaoShareFeed(opts) {
+    if (!opts || !opts.url) return false;
     if (!ensureKakao()) return false;
     if (!window.Kakao.Share || typeof window.Kakao.Share.sendDefault !== 'function') return false;
-    var inviteUrl = buildChemUrl(currentRes);
-    if (!inviteUrl) return false;
-    var text = currentChemMessage();
-    var desc = text ? text.split('\n')[0] : '';
     try {
       window.Kakao.Share.sendDefault({
         objectType: 'feed',
         content: {
-          title: '내 2027 귀인, 혹시 너일지도 몰라 💌',
-          description: desc,
+          title: opts.title,
+          description: opts.desc || '',
           imageUrl: KAKAO_OG_IMAGE,
-          link: { mobileWebUrl: inviteUrl, webUrl: inviteUrl }
+          link: { mobileWebUrl: opts.url, webUrl: opts.url }
         },
         buttons: [
-          { title: '10초 만에 귀인 케미 확인', link: { mobileWebUrl: inviteUrl, webUrl: inviteUrl } }
+          { title: opts.buttonTitle || '보기', link: { mobileWebUrl: opts.url, webUrl: opts.url } }
         ]
       });
       return true;
     } catch (e) { return false; }
+  }
+  // 귀인 케미 초대(?ref=) 카드
+  function shareWithKakao() {
+    if (!currentRes) return false;
+    var inviteUrl = buildChemUrl(currentRes);
+    if (!inviteUrl) return false;
+    var text = currentChemMessage();
+    var desc = text ? text.split('\n')[0] : '';
+    return kakaoShareFeed({
+      title: '내 2027 귀인, 혹시 너일지도 몰라 💌',
+      desc: desc,
+      url: inviteUrl,
+      buttonTitle: '10초 만에 귀인 케미 확인'
+    });
+  }
+  // 2027 신년사주 결과 페이지 자체(?res=) 공유 카드
+  function shareResultWithKakao() {
+    if (!currentRes) return false;
+    var url = buildResUrl(currentRes);
+    if (!url) return false;
+    var nm = currentRes.inp.name ? currentRes.inp.name + '님' : (sharedView ? '친구' : '내');
+    var title = currentRes.inp.name ? (nm + '의 2027 신년사주 결과 🔮') : '2027 신년사주 결과 🔮';
+    var desc = currentRes.headline + ' · ' + currentRes.nickname + ' ' + (currentRes.nicknameEmoji || '');
+    return kakaoShareFeed({
+      title: title,
+      desc: desc,
+      url: url,
+      buttonTitle: '2027 신년사주 결과 보기'
+    });
   }
 
   /* ── 카톡으로 귀인에게 자연스럽게 물어보기 ── */
@@ -3070,7 +3450,15 @@ button, input, select, textarea{ font-family:inherit; }
     buildAddSelects();
     ensureKakao();
 
-    // 이전 세션(같은 탭) 복원을 먼저 하고, URL의 초대 코드(?ref= / ?h=)를 반영한다
+    // 0) 타인 공유 결과 링크(?res= / ?r=)면: 내 저장 정보(localStorage)는 건드리지 않고 공유 결과부터 그린다
+    var shared = readSharedResult();
+    if (shared) {
+      enterSharedMode(shared);
+      bindEvents();
+      return;
+    }
+
+    // 1) 이전 세션(같은 탭) 복원을 먼저 하고, URL의 초대 코드(?ref= / ?h=)를 반영한다
     var restored = restore();
     var inviteFromUrl = readInvite();
     var inviteChanged = false;
@@ -3081,9 +3469,30 @@ button, input, select, textarea{ font-family:inherit; }
         inviteChanged = true;
       }
     }
-    if (restored) {
+    // 2) 저장된 내 사주(localStorage) 복원: 세션에 내 사주가 없으면 저장값으로 입력칸을 채운다
+    var saved = readSavedProfile();
+    var hasSessionProfile = restored && state.y && state.m && state.d;
+    if (!hasSessionProfile && saved) {
+      applySavedProfileToState(saved);
+    }
+    populateFormFromState();
+
+    // 3) 초대 링크(?ref=)로 열었고 저장된 내 사주가 있으면 → 바로 둘의 귀인 케미 결과로
+    if (inviteFromUrl && saved && !state.example) {
+      applySavedProfileToState(saved);
       populateFormFromState();
+      var vInv = validateForm();
+      if (vInv.ok) {
+        state.example = false;
+        goResult(analyze(vInv.value), false);
+        bindEvents();
+        return;
+      }
+    }
+
+    if (restored) {
       updateInviteBanner();
+      updateSavedCard();
       if (state.view === 'result') {
         var v = validateForm();
         if (v.ok) {
@@ -3095,8 +3504,25 @@ button, input, select, textarea{ font-family:inherit; }
           return;
         }
       }
+      if (inviteChanged) persist();
+      switchScreen('input');
+      bindEvents();
+      return;
     }
+
+    // 4) 공유 파라미터 없는 일반 재방문 + 저장된 내 사주가 있으면 → 저장값으로 바로 결과 화면
+    if (saved) {
+      var vSaved = validateForm();
+      if (vSaved.ok) {
+        state.example = false;
+        goResult(analyze(vSaved.value), false);
+        bindEvents();
+        return;
+      }
+    }
+
     updateInviteBanner();
+    updateSavedCard();
     if (inviteChanged) persist();
     switchScreen('input');
     bindEvents();
@@ -3147,6 +3573,13 @@ button, input, select, textarea{ font-family:inherit; }
 
     on($('btn-again'), 'click', goBackToForm);
     on($('btn-clear'), 'click', clearAll);
+    on($('btn-edit-profile'), 'click', goBackToForm);
+    on($('btn-delete-profile'), 'click', clearAll);
+    on($('btn-saved-view'), 'click', viewSavedProfile);
+    on($('btn-saved-new'), 'click', startNewInput);
+    on($('sb-cta-top'), 'click', startMyResultFromShared);
+    on($('sb-cta-chem'), 'click', startMyResultFromShared);
+    on($('sb-cta-bottom'), 'click', startMyResultFromShared);
     on($('month-list'), 'click', handleMonthListClick);
     on($('chem-list'), 'click', handleChemListClick);
 
@@ -3191,6 +3624,10 @@ button, input, select, textarea{ font-family:inherit; }
       computeMonths: computeMonths, chemCompute: chemCompute, profileFromInput: profileFromInput,
       profileFromParts: profileFromParts, chemCode: chemCode, decodeChemCode: decodeChemCode,
       buildChemUrl: buildChemUrl, buildChemShareText: buildChemShareText, buildChemShareMessages: buildChemShareMessages,
+      buildResUrl: buildResUrl, encodeResPayload: encodeResPayload, decodeResPayload: decodeResPayload,
+      profilePayload: profilePayload, normalizeProfile: normalizeProfile,
+      SAVED_KEY: SAVED_KEY, readSavedProfile: readSavedProfile, saveProfileFromInput: saveProfileFromInput, clearSavedProfile: clearSavedProfile,
+      isSharedView: function () { return sharedView; }, getSharedName: function () { return sharedName; },
       layoutChemNodes: layoutChemNodes,
       getState: function () { return state; }, getRes: function () { return currentRes; },
       getItems: function () { return currentItems; },
