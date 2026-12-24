@@ -23,6 +23,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<script src="https://t1.kakaocdn.net/kakao_js_sdk/2.7.2/kakao.min.js" crossorigin="anonymous"></script>
 <style>
 /*
   이 페이지가 될 수 있었던 세 가지 (서로 다른 재료·색):
@@ -2918,7 +2919,44 @@ button, input, select, textarea{ font-family:inherit; }
 
   function handleShare() {
     if (!currentRes) return;
+    if (shareWithKakao()) { showToast('카카오톡 친구 선택창을 열었어요'); return; }
     shareOrCopy(currentRes.shareText, '복사 완료! 카톡에 붙여넣어 친구에게 보내 보세요');
+  }
+
+  /* ── 공식 Kakao JavaScript SDK (카카오톡 친구 선택창 + 피드 카드) ── */
+  var KAKAO_JS_KEY = '93b7ac46439937822bf18327ad906b0a';
+  var KAKAO_OG_IMAGE = 'https://aykwon74.github.io/saju-2027/og-image.png';
+  function ensureKakao() {
+    if (!window.Kakao) return false;
+    if (!window.Kakao.isInitialized()) {
+      try { window.Kakao.init(KAKAO_JS_KEY); } catch (e) { return false; }
+    }
+    return window.Kakao.isInitialized();
+  }
+  // 공개 웹에서 공식 SDK가 준비돼 있을 때만 카톡 피드 카드로 공유. 실패하면 false를 돌려 기존 폴백으로 넘긴다.
+  function shareWithKakao() {
+    if (!currentRes) return false;
+    if (!ensureKakao()) return false;
+    if (!window.Kakao.Share || typeof window.Kakao.Share.sendDefault !== 'function') return false;
+    var inviteUrl = buildChemUrl(currentRes);
+    if (!inviteUrl) return false;
+    var text = currentChemMessage();
+    var desc = text ? text.split('\n')[0] : '';
+    try {
+      window.Kakao.Share.sendDefault({
+        objectType: 'feed',
+        content: {
+          title: '내 2027 귀인, 혹시 너일지도 몰라 💌',
+          description: desc,
+          imageUrl: KAKAO_OG_IMAGE,
+          link: { mobileWebUrl: inviteUrl, webUrl: inviteUrl }
+        },
+        buttons: [
+          { title: '10초 만에 귀인 케미 확인', link: { mobileWebUrl: inviteUrl, webUrl: inviteUrl } }
+        ]
+      });
+      return true;
+    } catch (e) { return false; }
   }
 
   /* ── 카톡으로 귀인에게 자연스럽게 물어보기 ── */
@@ -2964,6 +3002,7 @@ button, input, select, textarea{ font-family:inherit; }
     if (!currentRes) return;
     var text = currentChemMessage();
     if (!text) return;
+    if (shareWithKakao()) { showToast('카카오톡 친구 선택창을 열었어요'); return; }
     if (navigator.share) {
       try {
         navigator.share({ title: '2027 신년사주 · 내 귀인 찾기', text: text }).then(function () {
@@ -3029,6 +3068,7 @@ button, input, select, textarea{ font-family:inherit; }
     buildSelectOptions();
     fillDays('');
     buildAddSelects();
+    ensureKakao();
 
     // 이전 세션(같은 탭) 복원을 먼저 하고, URL의 초대 코드(?ref= / ?h=)를 반영한다
     var restored = restore();
