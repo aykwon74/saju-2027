@@ -2269,8 +2269,9 @@ body.shared-mode #cta-card{ display:none !important; }
     };
 
     // 표시용 문자열
-    var displayName = inp.name ? inp.name : '당신';
-    var nameTail = inp.name ? '님의 2027' : '의 2027';
+    // 호칭 규칙: 한글 성명은 성을 떼고 이름만 부른다 (권아영 → 아영님). displayName에는 '님'까지 붙여 담는다.
+    var displayName = inp.name ? callName(inp.name) : '당신';
+    var nameTail = '의 2027';
     var hourText = inp.hour === null ? '시간 모름' : HOURS[inp.hour].k + '(' + HOURS[inp.hour].range + ')';
     var metaText = inp.y + '.' + pad2(inp.m) + '.' + pad2(inp.d) + ' · ' + hourText + (inp.gender ? ' · ' + inp.gender + '성' : '');
 
@@ -2328,7 +2329,7 @@ body.shared-mode #cta-card{ display:none !important; }
   }
   function buildShareText(res) {
     var url = buildResUrl(res);
-    var ownerLabel = res.inp.name ? res.inp.name + '님의 2027 한 줄: ' : '내 2027 한 줄: ';
+    var ownerLabel = res.inp.name ? callName(res.inp.name) + '의 2027 한 줄: ' : '내 2027 한 줄: ';
     var lines = [
       '🔮 2027 신년사주 · 내 귀인 찾기',
       ownerLabel + res.headline,
@@ -2349,7 +2350,7 @@ body.shared-mode #cta-card{ display:none !important; }
   }
   function buildChemShareText(res) {
     var url = buildChemUrl(res);
-    var nm = res.inp.name ? res.inp.name + '님' : '내';
+    var nm = res.inp.name ? callName(res.inp.name) : '내';
     var lines = [
       '🔮 2027 신년사주 · 내 귀인 찾기',
       nm + '의 2027 귀인 케미, 몇 점일까?',
@@ -2532,6 +2533,28 @@ body.shared-mode #cta-card{ display:none !important; }
     }
     return w;
   }
+  /* ── 호칭 헬퍼: 사람을 부를 때는 성을 떼고 이름만 부른다 ──
+     권아영 → 아영 → 아영님 / 김민수 → 민수님 / 남궁민수 → 민수님
+     2글자 이하(밍이·엄마)와 영문·별명(Amy)은 그대로, 이미 '님'이 붙은 호칭·가족 호칭(팀장님·할머니)도 그대로 둔다. */
+  var KOR_SURNAME2 = ['남궁', '선우', '제갈', '황보', '사공', '서문', '독고'];
+  var KOR_CALL_KEEP = /^(엄마|아빠|어머니|아버지|어머님|아버님|부모님?|할머니|할아버지|외할머니|외할아버지|친할머니|친할아버지|이모|고모|삼촌|외삼촌|큰아버지|작은아버지|언니|오빠|누나|형|동생|아들|딸|조카|장모|장인|시어머니|시아버지|매형|매제|형부|처형|처남|올케|며느리|사위|사장님?|팀장님?|부장님?|과장님?|대리님?|선생님|원장님|대표님|반장님?)$/;
+  function bareName(name) {
+    var s = String(name == null ? '' : name).trim();
+    if (!s) return '';
+    if (!/^[가-힣]+$/.test(s)) return s;                        // 영문·별명·기호 섞임 → 그대로
+    if (s.length <= 2) return s;                                // 2글자 이하(밍이·엄마) → 그대로
+    if (/[님씨]$/.test(s) || KOR_CALL_KEEP.test(s)) return s;    // 이미 붙여 부르는 호칭·가족 호칭 → 그대로
+    if (s.length === 4 && KOR_SURNAME2.indexOf(s.slice(0, 2)) >= 0) return s.slice(2); // 남궁민수 → 민수
+    return s.slice(1);                                          // 권아영 → 아영
+  }
+  function honorific(name) {
+    var s = String(name == null ? '' : name).trim();
+    if (!s) return '';
+    return /[님씨]$/.test(s) ? s : s + '님';
+  }
+  function callName(name) {
+    return honorific(bareName(name));
+  }
   function displayName(name) {
     var s = (name || '').trim();
     if (!s) s = '지인';
@@ -2654,10 +2677,10 @@ body.shared-mode #cta-card{ display:none !important; }
     if (!card) return;
     var saved = savedCardDismissed ? null : readSavedProfile();
     if (!saved) { card.hidden = true; return; }
-    $('saved-name').textContent = saved.name || '내 사주';
+    $('saved-name').textContent = saved.name ? callName(saved.name) : '내 사주';
     $('saved-meta').textContent = savedMetaText(saved);
     var btn = $('btn-saved-view');
-    if (btn) btn.textContent = state.invite ? ('저장된 내 사주로 ' + state.invite.name + '님과 귀인 궁합 보기') : '저장된 내 사주 바로 보기';
+    if (btn) btn.textContent = state.invite ? ('저장된 내 사주로 ' + callName(state.invite.name) + '과 귀인 궁합 보기') : '저장된 내 사주 바로 보기';
     card.hidden = false;
   }
   function updateResultToolbar() {
@@ -2776,7 +2799,7 @@ body.shared-mode #cta-card{ display:none !important; }
     var b = $('invite-banner');
     if (!b) return;
     if (state.invite) {
-      $('iv-name').textContent = state.invite.name;
+      $('iv-name').textContent = bareName(state.invite.name) || '친구';
       b.hidden = false;
     } else {
       b.hidden = true;
@@ -3105,7 +3128,7 @@ body.shared-mode #cta-card{ display:none !important; }
 
     var nodes = items.map(function (item) {
       var p = toPx(item.chem.x, item.chem.y);
-      var nm = displayName(item.f.name);
+      var nm = displayName(bareName(item.f.name));
       return { item: item, x: p[0], y: p[1], nm: nm, label: nm + ' ' + item.chem.total };
     });
     layoutChemNodes(nodes, mePx, { L: L, R: R, T: T, B: B });
@@ -3131,7 +3154,7 @@ body.shared-mode #cta-card{ display:none !important; }
       svg.appendChild(g);
     });
     box.appendChild(svg);
-    var names = items.map(function (it) { return it.f.name + ' ' + it.chem.total + '점 ' + it.chem.type; }).join(', ');
+    var names = items.map(function (it) { return bareName(it.f.name) + ' ' + it.chem.total + '점 ' + it.chem.type; }).join(', ');
     box.setAttribute('aria-label', '2027 귀인 케미 포지션 맵. 나를 기준으로 ' + (names ? names : '아직 추가된 지인이 없음'));
   }
 
@@ -3151,10 +3174,10 @@ body.shared-mode #cta-card{ display:none !important; }
     var f = item.f, c = item.chem;
     var row = el('div', 'chem-row' + (idx === 0 && c.total >= 80 ? ' is-top' : '') + (f.invited ? ' is-invited' : ''));
     row.setAttribute('data-fid', f.id);
-    row.appendChild(el('span', 'chem-ava band-' + c.band, displayName(f.name).charAt(0)));
+    row.appendChild(el('span', 'chem-ava band-' + c.band, displayName(bareName(f.name)).charAt(0)));
     var body = el('div', 'chem-body');
     var l1 = el('div', 'chem-line1');
-    l1.appendChild(el('b', 'chem-name', f.name));
+    l1.appendChild(el('b', 'chem-name', bareName(f.name) || '지인'));
     if (f.invited) l1.appendChild(el('span', 'chem-flag', '초대'));
     l1.appendChild(el('span', 'chem-type band-' + c.band, c.type));
     var sc = el('span', 'chem-score', String(c.total));
@@ -3169,7 +3192,7 @@ body.shared-mode #cta-card{ display:none !important; }
     row.appendChild(body);
     var del = el('button', 'chem-del', '×');
     del.type = 'button';
-    del.setAttribute('aria-label', f.name + ' 삭제');
+    del.setAttribute('aria-label', callName(f.name) + ' 삭제');
     del.setAttribute('data-del', f.id);
     row.appendChild(del);
     return row;
@@ -3183,7 +3206,7 @@ body.shared-mode #cta-card{ display:none !important; }
     meBox.textContent = '';
     meBox.appendChild(document.createTextNode('기준 · '));
     var meB = document.createElement('b');
-    meB.textContent = (res.inp.name ? res.inp.name : '나');
+    meB.textContent = (res.inp.name ? callName(res.inp.name) : '나');
     meBox.appendChild(meB);
     meBox.appendChild(document.createTextNode(' (' + res.ilganEasy + ' · ' + res.zodiacAnimal + '띠) — 내 사주를 중심으로 지인들의 위치가 찍혀요'));
 
@@ -3191,7 +3214,7 @@ body.shared-mode #cta-card{ display:none !important; }
     if (state.invite && !state.example && !sharedView) {
       invBox.textContent = '';
       var ib = document.createElement('b');
-      ib.textContent = state.invite.name + '님';
+      ib.textContent = callName(state.invite.name);
       invBox.appendChild(ib);
       invBox.appendChild(document.createTextNode('이 보낸 케미 링크로 열었어요. 두 사람의 2027 케미가 맵과 목록에 찍혔어요.'));
       invBox.hidden = false;
@@ -3227,7 +3250,7 @@ body.shared-mode #cta-card{ display:none !important; }
     state.friends.splice(idx, 1);
     persist();
     if (currentRes) { renderChem(currentRes); }
-    showToast(nm + '님을 맵에서 지웠어요');
+    showToast(callName(nm) + '을 맵에서 지웠어요');
   }
 
   /* ── 다정하게 풀어 읽는 2027 운세 (아코디언) ── */
@@ -3421,12 +3444,17 @@ body.shared-mode #cta-card{ display:none !important; }
   }
 
   /* ══════════ 8.5. 저장된 내 사주 · 공유 결과(?res=) ══════════ */
-  function setSharedName(name) {
-    sharedName = name || '친구';
+  function renderSharedName() {
+    var nm = sharedName || '친구';
     var nodes = document.querySelectorAll('.sb-cta-name');
-    for (var i = 0; i < nodes.length; i++) nodes[i].textContent = sharedName;
-    var t = $('sb-name-top'); if (t) t.textContent = sharedName;
-    var s = $('sb-name-sub'); if (s) s.textContent = sharedName;
+    for (var i = 0; i < nodes.length; i++) nodes[i].textContent = nm;
+    var t = $('sb-name-top'); if (t) t.textContent = nm;
+    var s = $('sb-name-sub'); if (s) s.textContent = nm;
+  }
+  function setSharedName(name) {
+    // 배너 HTML이 '<b>이름</b>님이 …' 구조라 여기에는 '님'을 뗀 이름만 넣는다.
+    sharedName = bareName(name) || '친구';
+    renderSharedName();
   }
 
   function applySharedModeUI() {
@@ -3435,9 +3463,9 @@ body.shared-mode #cta-card{ display:none !important; }
     ['shared-banner', 'shared-cta-box', 'shared-cta-bottom'].forEach(function (id) {
       var n = $(id); if (n) n.hidden = !on;
     });
-    setSharedName(sharedName || '친구');
+    renderSharedName();
     var shareB = $('btn-share') && $('btn-share').querySelector('b');
-    if (shareB) shareB.textContent = on ? ((sharedName || '친구') + '님의 2027 사주 결과 공유하기') : '내 2027 운세 결과 공유하기';
+    if (shareB) shareB.textContent = on ? (honorific(sharedName || '친구') + '의 2027 사주 결과 공유하기') : '내 2027 운세 결과 공유하기';
     updateResultToolbar();
   }
 
@@ -3451,7 +3479,7 @@ body.shared-mode #cta-card{ display:none !important; }
     renderResult(res);
     switchScreen('result');
     applySharedModeUI();
-    try { document.title = (shared.name ? shared.name + '님의 ' : '') + '2027 신년사주 결과 · 내 귀인 찾기'; } catch (e) {}
+    try { document.title = (shared.name ? callName(shared.name) + '의 ' : '') + '2027 신년사주 결과 · 내 귀인 찾기'; } catch (e) {}
     window.scrollTo(0, 0);
   }
 
@@ -3483,7 +3511,7 @@ body.shared-mode #cta-card{ display:none !important; }
     switchScreen('input');
     persist();
     window.scrollTo(0, 0);
-    showToast(saved ? ('저장된 내 사주로 ' + state.invite.name + '님과의 케미를 바로 볼 수 있어요') : (state.invite.name + '님과의 귀인 케미를 보려면 내 생년월일을 넣어 주세요'));
+    showToast(saved ? ('저장된 내 사주로 ' + callName(state.invite.name) + '과의 케미를 바로 볼 수 있어요') : (callName(state.invite.name) + '과의 귀인 케미를 보려면 내 생년월일을 넣어 주세요'));
   }
 
   /* ══════════ 8. 지인 추가 모달 ══════════ */
@@ -3519,7 +3547,7 @@ body.shared-mode #cta-card{ display:none !important; }
     if (currentRes) {
       renderChem(currentRes);
     }
-    showToast(nm + '님의 2027 케미를 맵에 찍었어요');
+    showToast(callName(nm) + '의 2027 케미를 맵에 찍었어요');
     var card = $('chem-card');
     if (card && card.getBoundingClientRect) {
       var top = card.getBoundingClientRect().top + (window.pageYOffset || 0) - 10;
@@ -3646,7 +3674,7 @@ body.shared-mode #cta-card{ display:none !important; }
     if (!currentRes) return false;
     var url = buildResUrl(currentRes);
     if (!url) return false;
-    var nm = currentRes.inp.name ? currentRes.inp.name + '님' : (sharedView ? '친구' : '내');
+    var nm = currentRes.inp.name ? callName(currentRes.inp.name) : (sharedView ? '친구' : '내');
     var title = currentRes.inp.name ? (nm + '의 2027 신년사주 결과 🔮') : '2027 신년사주 결과 🔮';
     var desc = currentRes.headline + ' · ' + currentRes.nickname + ' ' + (currentRes.nicknameEmoji || '');
     return kakaoShareFeed({
@@ -4049,11 +4077,11 @@ body.shared-mode #cta-card{ display:none !important; }
   }
   function owlCtx(res) {
     var o = res.ohaeng, inp = res.inp || {};
-    var name = (inp.name || '').trim();
+    var name = bareName(inp.name);
     var c = {
       name: name,
-      addr: name ? name + '님, ' : '',
-      subj: owlJosa(name ? name + '님' : '당신', '은'),
+      addr: name ? callName(inp.name) + ', ' : '',
+      subj: owlJosa(name ? callName(inp.name) : '당신', '은'),
       ilganK: res.dayStem.k + res.dayStem.el,
       ilganEasy: res.ilganEasy,
       animal: res.zodiacAnimal,
