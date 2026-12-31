@@ -4258,8 +4258,7 @@ body.shared-mode #cta-card{ display:none !important; }
 
   function showAnswer(a) {
     var card = $('answer-card');
-    if (!card) return;
-    if (!a.ans) a.ans = owlBuildAnswer(a.topic, a.text, a.date); // 예전 저장값도 새 풀이로 다시 그려요
+    if (!card || !a.ans) return;
     var ans = a.ans;
     card.hidden = false;
     if ($('answer-q')) $('answer-q').textContent = a.text;
@@ -4318,7 +4317,8 @@ body.shared-mode #cta-card{ display:none !important; }
       if (tx && !tx.value && a.text) tx.value = a.text;
       var dt = $('ask-date');
       if (dt && !dt.value && a.date) dt.value = a.date;
-      showAnswer(a);
+      if (!a.ans && currentRes) { a.ans = owlBuildAnswer(a.topic, a.text, a.date); owlSave(); }
+      if (a.ans) showAnswer(a);
     }
     updateAskChips();
     updateAskCount();
