@@ -12,13 +12,17 @@
 <meta property="og:url" content="https://aykwon74.github.io/saju-2027/">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:site_name" content="2027 신년사주 · 내 귀인 찾기">
-<meta property="og:image" content="https://aykwon74.github.io/saju-2027/og-image.png">
+<meta property="og:image" content="https://aykwon74.github.io/saju-2027/og-image.png?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/png">
-<meta property="og:image:alt" content="2027 신년사주 · 내 귀인 찾기 — 몽글몽글 양 캐릭터와 파스텔 카드">
+<meta property="og:image:alt" content="2027 신년사주 · 내 귀인 찾기 — 밤송이를 안고 있는 아기 부엉이 캐릭터와 파스텔 카드">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://aykwon74.github.io/saju-2027/og-image.png">
+<meta name="twitter:image" content="https://aykwon74.github.io/saju-2027/og-image.png?v=2">
+<link rel="icon" type="image/png" href="assets/favicon-64.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="2027 신년사주">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
@@ -27,10 +31,10 @@
 <style>
 /*
   이 페이지가 될 수 있었던 세 가지 (서로 다른 재료·색):
-  1. 오트밀 크림빛 2030 감성 운세 스티커북 — 따뜻한 크림 바탕(#FBF6EE) 위에 세이지 그린·버터 옐로·블러시 핑크·라벤더 파스텔 스티커와 둥근 Jua 손글씨, 몽글몽글 양 캐릭터.
+  1. 오트밀 크림빛 2030 감성 운세 스티커북 — 따뜻한 크림 바탕(#FBF6EE) 위에 세이지 그린·버터 옐로·블러시 핑크·라벤더 파스텔 스티커와 둥근 Jua 손글씨, 밤송이를 안고 있는 아기 부엉이 캐릭터.
   2. 봄날 목장 피크닉 — 연둣빛 잔디와 구름, 솜사탕 같은 양 떼가 뛰노는 한 장의 그림.
   3. 새벽 한지 위 먹글씨와 붉은 낙관 — 동양 만세력 첩, 어두운 자주빛과 금박.
-  고른 것: 1번. 2027 정미년(양의 해)에 어울리는 몽글몽글 양 캐릭터와
+  고른 것: 1번. 2027 정미년, 밤송이 부엉이 캐릭터(공식 owl3 시안)와
   '카톡으로 귀인에게 툭 보내기'라는 2030 감성에 가장 잘 맞는 파스텔 스티커북.
   바탕은 따뜻한 오트밀 크림 #FBF6EE, 포인트는 세이지 그린 #2E6B4B(연한 세이지 #E8F1E9),
   버터 옐로 #FFF0B8, 블러시 핑크 #FBE0E6·#C95272, 소프트 라벤더 #ECE5FB, 본문은 짙은 코코아 #2D2520(보조 #695B53).
@@ -155,8 +159,8 @@ button, input, select, textarea{ font-family:inherit; }
 #screen-input{ display:flex; flex-direction:column; min-height:calc(100dvh - 66px - env(safe-area-inset-bottom)); }
 .input-layout{ display:flex; flex-direction:column; gap:20px; flex:1; justify-content:center; }
 .hero{ display:flex; flex-direction:column; align-items:center; text-align:center; gap:8px; padding-top:2px; }
-.hero-char{ width:min(250px, 72vw); filter:drop-shadow(0 14px 26px rgba(210,180,130,.3)); }
-.hero-char svg{ display:block; width:100%; height:auto; }
+.hero-char{ width:min(212px, 60vw); filter:drop-shadow(0 14px 26px rgba(190,155,80,.28)); }
+.hero-char img{ display:block; width:100%; height:auto; border-radius:34px; background:#FFFDF4; }
 .hero-title{
   margin:0; font-family:"Jua", "Pretendard Variable", "Pretendard", sans-serif; font-weight:400;
   font-size:28px; line-height:1.36; letter-spacing:-.01em; color:var(--ink);
@@ -752,7 +756,248 @@ body.shared-mode #chem-me,
 body.shared-mode #kakao-cta,
 body.shared-mode .fab-share,
 body.shared-mode #btn-again,
-body.shared-mode #btn-clear{ display:none !important; }
+body.shared-mode #btn-clear,
+body.shared-mode #cta-card{ display:none !important; }
+
+
+/* ── 밤송이 부엉이 CTA 카드 (결과 화면) ─────────── */
+.cta-card{
+  padding:18px 16px 14px; overflow:hidden; min-width:0;
+  background:linear-gradient(168deg, #FFF3C4 0%, #FFFAE8 52%, #FBF1E4 100%);
+  border:1.5px solid #F0D67A;
+  display:flex; flex-direction:column; align-items:center; text-align:center; gap:5px;
+}
+.cta-owl{
+  width:148px; height:148px; border-radius:50%; overflow:hidden; background:#FFFDF4; flex:none;
+  box-shadow:0 12px 24px -14px rgba(180,140,70,.55), 0 0 0 5px rgba(255,253,244,.9);
+}
+.cta-owl img{ display:block; width:100%; height:100%; object-fit:contain; }
+.cta-kicker{ margin:8px 0 0; font-size:12px; font-weight:800; letter-spacing:.03em; color:#7A5A10; }
+.cta-title{
+  margin:0; font-family:"Jua", "Pretendard Variable", "Pretendard", sans-serif; font-weight:400;
+  font-size:23px; line-height:1.36; color:var(--ink); letter-spacing:-.01em;
+}
+.cta-title b{ color:var(--sage); font-weight:400; }
+.cta-sub{ margin:2px 0 4px; font-size:12.5px; line-height:1.62; color:var(--sub); }
+.btn-cta{
+  width:100%; min-height:60px; padding:10px 16px; border-radius:18px;
+  background:linear-gradient(180deg, #FFDD75, #FFC93C);
+  color:#3D2A0C; border:1.5px solid #F0B93B;
+  box-shadow:0 14px 24px -14px rgba(200,140,20,.7), inset 0 1px 0 rgba(255,255,255,.55);
+  font-size:17px; font-weight:800; line-height:1.32; letter-spacing:-.01em;
+}
+.btn-cta:active{ transform:scale(.98); }
+.cta-daily{
+  appearance:none; background:none; border:0; cursor:pointer; touch-action:manipulation;
+  display:inline-flex; align-items:center; justify-content:center; gap:6px;
+  min-height:42px; padding:6px 8px; margin-top:1px;
+  color:var(--sage); font-size:12.5px; font-weight:800; text-decoration:underline; text-underline-offset:3px;
+}
+.cta-daily:focus-visible{ outline:3px solid var(--sage); outline-offset:2px; border-radius:10px; }
+
+/* ── 부엉이에게 묻기(뒷페이지) ───────────────────── */
+.ask-layout{ display:flex; flex-direction:column; gap:14px; max-width:600px; margin:0 auto; min-width:0; }
+.ask-topbar{ display:flex; align-items:center; justify-content:space-between; gap:8px; }
+.back-btn{
+  appearance:none; border:1px solid var(--line); background:var(--card-cream); color:var(--sage);
+  min-height:44px; padding:0 14px; border-radius:999px; font-size:13px; font-weight:800; cursor:pointer; touch-action:manipulation;
+}
+.back-btn:active{ transform:scale(.97); }
+.back-btn:focus-visible{ outline:3px solid var(--sage); outline-offset:2px; }
+.ask-free-note{ font-size:11.5px; font-weight:700; color:var(--sub); }
+
+.ask-hero{
+  padding:18px 16px 16px; text-align:center;
+  display:flex; flex-direction:column; align-items:center; gap:3px;
+  background:linear-gradient(170deg, #FFF8DC 0%, #FFFDF8 48%, #F4F8F2 100%);
+  border-color:#F0D67A;
+}
+.ask-hero-owl{
+  width:120px; height:120px; border-radius:50%; overflow:hidden; background:#FFFDF4;
+  box-shadow:0 12px 22px -14px rgba(180,140,70,.55), 0 0 0 5px rgba(255,253,244,.9);
+}
+.ask-hero-owl img{ display:block; width:100%; height:100%; object-fit:contain; }
+.ask-kicker{ margin:8px 0 0; font-size:12px; font-weight:800; color:#7A5A10; letter-spacing:.02em; }
+.ask-title{
+  margin:2px 0 0; font-family:"Jua", "Pretendard Variable", "Pretendard", sans-serif; font-weight:400;
+  font-size:24px; line-height:1.34; color:var(--ink); letter-spacing:-.01em;
+}
+.ask-sub{ margin:4px 0 0; font-size:12.5px; line-height:1.62; color:var(--sub); }
+
+.ask-form{ padding:18px 16px 16px; display:flex; flex-direction:column; gap:14px; }
+.topic-grid{ display:grid; grid-template-columns:repeat(4, 1fr); gap:8px; margin-top:2px; }
+.topic-chip{
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px;
+  min-height:70px; border-radius:16px; border:1.5px solid var(--line); background:var(--card-cream);
+  color:var(--sub); font-size:14px; font-weight:700; cursor:pointer; touch-action:manipulation;
+  transition:transform .12s, background .15s, color .15s, border-color .15s;
+}
+.topic-chip .tc-emoji{ font-size:22px; line-height:1; }
+.topic-chip:active{ transform:scale(.97); }
+.topic-chip:focus-visible{ outline:3px solid var(--sage); outline-offset:2px; }
+.topic-chip[aria-pressed="true"]{
+  background:var(--sage-soft); border-color:var(--sage); color:var(--sage); font-weight:800;
+  box-shadow:inset 0 0 0 1px var(--sage);
+}
+.ask-textarea{ min-height:96px; padding:12px 14px; line-height:1.6; resize:vertical; font-weight:600; }
+.ask-count{ margin:-4px 2px 0; text-align:right; font-size:11.5px; color:var(--sub); font-weight:600; }
+.ask-date-row{ display:flex; align-items:center; gap:8px; }
+.ask-date{ flex:1; min-width:0; padding:0 12px; font-weight:700; }
+.dday-chip{
+  flex:none; padding:6px 12px; border-radius:999px; background:var(--butter);
+  border:1px solid #F0D67A; color:#7A5A10; font-size:13px; font-weight:800; white-space:nowrap;
+}
+
+.answer-card{
+  padding:18px 16px 16px; display:flex; flex-direction:column; gap:8px;
+  border-color:#F0D67A; background:linear-gradient(170deg, #FFFDF8, #FFF9E8);
+}
+.answer-head{ display:flex; align-items:center; gap:10px; }
+.answer-owl{
+  width:52px; height:52px; border-radius:50%; overflow:hidden; background:#FFFDF4;
+  border:1.5px solid #F0D67A; flex:none;
+}
+.answer-owl img{ display:block; width:100%; height:100%; object-fit:contain; }
+.answer-kicker{ margin:0; font-size:12px; font-weight:800; color:var(--sage); letter-spacing:.01em; }
+.answer-meta{ margin:1px 0 0; font-size:11.5px; font-weight:700; color:var(--sub); }
+.answer-q{
+  margin:2px 0 0; padding:9px 12px; border-radius:14px 14px 14px 4px;
+  background:#F1E8DA; color:var(--sub); font-size:13px; font-weight:600; line-height:1.55;
+}
+.answer-line{
+  margin:2px 0 0; font-family:"Jua", "Pretendard Variable", "Pretendard", sans-serif; font-weight:400;
+  font-size:20px; line-height:1.52; color:var(--ink); letter-spacing:-.005em;
+}
+.tomorrow-box{
+  margin-top:4px; padding:12px 14px; border-radius:16px;
+  background:linear-gradient(160deg, #FFF3C4, #FFFBE8); border:1px solid #F0D67A;
+}
+.tomorrow-kicker{ margin:0; font-size:12px; font-weight:800; color:#7A5A10; letter-spacing:.01em; }
+.tomorrow-text{ margin:4px 0 0; font-size:13.5px; line-height:1.65; color:var(--ink); font-weight:600; }
+
+.notif-card{
+  padding:16px 14px 14px; display:flex; flex-direction:column; gap:8px;
+  border-color:#BFDCC8; background:linear-gradient(165deg, #EDF6EE, #F8FBF6);
+}
+.notif-head{ display:flex; align-items:center; gap:10px; }
+.notif-owl{ width:42px; height:42px; flex:none; }
+.notif-owl img{ display:block; width:100%; height:100%; object-fit:contain; }
+.notif-title{
+  margin:0; font-family:"Jua", "Pretendard Variable", "Pretendard", sans-serif; font-weight:400;
+  font-size:19px; line-height:1.38; color:var(--ink);
+}
+.notif-sub{ margin:0; font-size:12.5px; line-height:1.6; color:var(--sub); }
+.notif-actions{ display:flex; flex-direction:column; gap:4px; }
+.notif-note{ margin:0; font-size:12.5px; line-height:1.62; color:var(--sage-dark); font-weight:700; }
+.notif-note.is-muted{ color:var(--sub); font-weight:600; }
+.home-tip{
+  margin:2px 0 0; padding:10px 12px; border-radius:12px; background:#FFFDF4;
+  border:1px dashed #E2C56C; font-size:12px; line-height:1.6; color:#6B5315; font-weight:600;
+}
+
+.loop-card{ padding:18px 16px 16px; display:flex; flex-direction:column; gap:12px; overflow:hidden; }
+.loop-head h2{
+  margin:2px 0 0; font-family:"Jua", "Pretendard Variable", "Pretendard", sans-serif; font-weight:400;
+  font-size:21px; line-height:1.34; color:var(--ink); letter-spacing:-.01em;
+}
+.morning-card{
+  padding:14px 14px 12px; border-radius:18px;
+  background:linear-gradient(165deg, #FFF6D6, #FFFCF0); border:1px solid #F0D67A;
+  display:flex; flex-direction:column; gap:8px;
+}
+.mc-top{ display:flex; align-items:center; gap:8px; }
+.mc-owl{ width:46px; height:46px; flex:none; }
+.mc-owl img, .ec-owl img{ display:block; width:100%; height:100%; object-fit:contain; }
+.mc-title{
+  margin:0; font-family:"Jua", "Pretendard Variable", "Pretendard", sans-serif; font-weight:400;
+  font-size:18px; line-height:1.35; color:var(--ink);
+}
+.mc-line{ margin:0; font-size:14.5px; line-height:1.7; color:var(--ink); font-weight:600; }
+.mc-from{ display:block; margin-top:3px; font-size:11.5px; font-weight:700; color:#8A6A1E; }
+.mc-mission{ padding:10px 12px; border-radius:14px; background:#FFFDF8; border:1px dashed #E2C56C; }
+.mc-mission-k{ margin:0; font-size:11.5px; font-weight:800; color:#7A5A10; letter-spacing:.02em; }
+.mc-mission-t{ margin:2px 0 0; font-size:14px; font-weight:700; color:var(--ink); line-height:1.5; }
+.mc-btn{ min-height:44px; font-size:14px; }
+.mc-btn.is-done{ background:var(--sage-soft); color:var(--sage); box-shadow:inset 0 0 0 1.5px #BFDCC8; opacity:1; }
+
+.evening-card{
+  padding:14px 14px 12px; border-radius:18px;
+  background:linear-gradient(165deg, #FBE6EB, #FBF4F8 60%, #EFE9FB); border:1px solid #EFCAD4;
+  display:flex; flex-direction:column; gap:8px;
+}
+.ec-top{ display:flex; align-items:center; gap:8px; }
+.ec-owl{ width:46px; height:46px; flex:none; }
+.ec-title{
+  margin:0; font-family:"Jua", "Pretendard Variable", "Pretendard", sans-serif; font-weight:400;
+  font-size:18px; line-height:1.35; color:var(--ink);
+}
+.emoji-row{ display:grid; grid-template-columns:repeat(5, 1fr); gap:6px; }
+.emoji-btn{
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px;
+  min-height:62px; padding:6px 2px; border-radius:14px; border:1.5px solid #F0CFD8; background:#FFFDF8;
+  cursor:pointer; touch-action:manipulation; transition:transform .12s, border-color .15s, background .15s;
+}
+.emoji-btn .eb-e{ font-size:24px; line-height:1.1; }
+.emoji-btn .eb-l{ font-size:10.5px; font-weight:700; color:var(--sub); }
+.emoji-btn:active{ transform:scale(.95); }
+.emoji-btn:focus-visible{ outline:3px solid var(--pink); outline-offset:2px; }
+.emoji-btn[aria-pressed="true"]{
+  border-color:var(--sage); background:var(--sage-soft); box-shadow:inset 0 0 0 1px var(--sage);
+}
+.evening-reply{
+  display:flex; gap:10px; align-items:flex-start; padding:10px 12px; border-radius:14px;
+  background:#FFFDF8; border:1px solid #EFD2DA; animation:owlPop .32s cubic-bezier(.2,1.4,.4,1) both;
+}
+.er-owl{ width:58px; height:58px; flex:none; }
+.er-owl img{ display:block; width:100%; height:100%; object-fit:contain; }
+.er-line{ margin:0; font-size:14px; line-height:1.62; color:var(--ink); font-weight:600; }
+.er-reward{ margin:4px 0 0; font-size:12px; font-weight:800; color:#8A4B2A; }
+@keyframes owlPop{ from{ opacity:0; transform:translateY(6px) scale(.96); } to{ opacity:1; transform:none; } }
+
+.rhythm-card{
+  padding:14px 14px 12px; border-radius:18px; background:var(--card-cream);
+  border:1px solid var(--line-soft); display:flex; flex-direction:column; gap:8px;
+}
+.rh-top{ display:flex; align-items:baseline; justify-content:space-between; gap:8px; }
+.rh-title{ margin:0; font-family:"Jua", "Pretendard Variable", "Pretendard", sans-serif; font-size:18px; color:var(--ink); }
+.rh-streak{ margin:0; font-size:12px; font-weight:800; color:var(--sage); }
+.rh-bar{ height:10px; border-radius:999px; background:#F1E8DA; overflow:hidden; }
+.rh-bar i{ display:block; height:100%; width:0; border-radius:999px; background:linear-gradient(90deg, #FFD45E, #F0A93C); transition:width .5s cubic-bezier(.2,.8,.2,1); }
+.rh-stamps{ display:grid; grid-template-columns:repeat(7, 1fr); gap:6px; }
+.stamp{ display:flex; flex-direction:column; align-items:center; gap:2px; }
+.stamp i{
+  width:100%; aspect-ratio:1 / 1; max-width:42px; border-radius:50%; font-style:normal;
+  display:grid; place-items:center; background:#F3EBDE; border:1.5px dashed #E2D5C2;
+  font-size:15px; font-weight:800; color:#B7A896; line-height:1;
+}
+.stamp.is-done i{ background:linear-gradient(180deg, #FFE08A, #FFD45E); border:1.5px solid #E9B53C; color:#5C4408; }
+.stamp.is-today i{ box-shadow:0 0 0 2.5px rgba(46,107,75,.45); }
+.stamp small{ font-size:9.5px; font-weight:700; color:var(--sub); }
+.rh-foot{ display:flex; flex-direction:column; gap:2px; }
+.rh-chestnut{ margin:0; font-size:13px; font-weight:700; color:var(--ink); display:flex; align-items:center; gap:5px; flex-wrap:wrap; }
+.rh-chestnut b{ color:#8A4B2A; font-weight:800; }
+.rh-chestnut span{
+  font-size:10.5px; font-weight:800; color:#2E6B4B; background:var(--sage-soft);
+  border:1px solid #BFDCC8; border-radius:999px; padding:1px 7px;
+}
+.rh-paid{ margin:0; font-size:11.5px; color:var(--sub); }
+
+.suda-card{
+  padding:12px; border-radius:16px; background:linear-gradient(160deg, #FFF3E4, #FFFBF3);
+  border:1px dashed #D9B48F; display:flex; align-items:center; gap:10px;
+}
+.suda-art{ width:66px; height:62px; flex:none; }
+.suda-art img{ display:block; width:100%; height:100%; object-fit:contain; }
+.suda-body{ min-width:0; }
+.suda-title{ margin:0; font-size:13.5px; font-weight:800; color:#6B3A1C; display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+.suda-badge{ font-size:10px; font-weight:800; color:#8A4B2A; background:#F6E3CF; border-radius:999px; padding:1px 7px; }
+.suda-desc{ margin:3px 0 0; font-size:11.5px; line-height:1.55; color:var(--sub); }
+
+.widget-hint{
+  margin:0; padding:11px 12px; border-radius:14px; background:var(--sage-soft);
+  border:1px solid #BFDCC8; font-size:12.5px; line-height:1.62; color:var(--sage-dark); font-weight:700;
+}
+.widget-hint small{ display:block; margin-top:2px; font-size:11.5px; font-weight:600; color:var(--sub); }
 
 @media (min-width: 640px){
   .overlay{ align-items:center; }
@@ -791,67 +1036,8 @@ body.shared-mode #btn-clear{ display:none !important; }
   <section id="screen-input" class="screen" aria-labelledby="hero-title">
     <div class="input-layout">
       <header class="hero">
-        <div class="hero-char" aria-hidden="true">
-          <svg viewBox="0 0 260 220" role="img" aria-label="2027 정미년 복주머니를 안고 있는 몽글몽글 양 캐릭터">
-            <defs>
-              <radialGradient id="sheepGlow" cx="50%" cy="52%" r="55%">
-                <stop offset="0%" stop-color="#FFF7E0"/>
-                <stop offset="100%" stop-color="#FFF7E0" stop-opacity="0"/>
-              </radialGradient>
-              <linearGradient id="pouchG" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#FFE896"/>
-                <stop offset="100%" stop-color="#FFD45E"/>
-              </linearGradient>
-            </defs>
-            <circle cx="130" cy="116" r="104" fill="url(#sheepGlow)"/>
-            <path d="M34 44 l4 9 9 4 -9 4 -4 9 -4 -9 -9 -4 9 -4z" fill="#FFD45E"/>
-            <path d="M226 58 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z" fill="#F5B8C8"/>
-            <path d="M224 132 l2.5 6 6 2.5 -6 2.5 -2.5 6 -2.5 -6 -6 -2.5 6 -2.5z" fill="#C9B8F0"/>
-            <circle cx="40" cy="122" r="5" fill="#BFE0CB"/>
-            <circle cx="210" cy="34" r="4" fill="#FFE58A"/>
-            <ellipse cx="130" cy="196" rx="84" ry="11" fill="#E9DCC7" opacity=".65"/>
-            <rect x="106" y="156" width="16" height="32" rx="8" fill="#F6E6D3"/>
-            <rect x="138" y="156" width="16" height="32" rx="8" fill="#F6E6D3"/>
-            <g fill="#FFFDF6" stroke="#EADFCF" stroke-width="2">
-              <circle cx="98" cy="122" r="34"/>
-              <circle cx="130" cy="110" r="38"/>
-              <circle cx="162" cy="122" r="34"/>
-              <circle cx="112" cy="148" r="28"/>
-              <circle cx="148" cy="148" r="28"/>
-              <circle cx="130" cy="142" r="32"/>
-            </g>
-            <g>
-              <ellipse cx="99" cy="86" rx="15" ry="9" transform="rotate(-28 99 86)" fill="#F8DFCB"/>
-              <ellipse cx="161" cy="86" rx="15" ry="9" transform="rotate(28 161 86)" fill="#F8DFCB"/>
-              <ellipse cx="99" cy="86" rx="8" ry="4" transform="rotate(-28 99 86)" fill="#F7C2CE"/>
-              <ellipse cx="161" cy="86" rx="8" ry="4" transform="rotate(28 161 86)" fill="#F7C2CE"/>
-              <circle cx="130" cy="90" r="30" fill="#FBEADF" stroke="#EED8C4" stroke-width="2"/>
-              <g fill="#FFFDF6" stroke="#EADFCF" stroke-width="2">
-                <circle cx="114" cy="68" r="13"/>
-                <circle cx="130" cy="62" r="15"/>
-                <circle cx="146" cy="68" r="13"/>
-              </g>
-              <circle cx="119" cy="90" r="3.4" fill="#2D2520"/>
-              <circle cx="141" cy="90" r="3.4" fill="#2D2520"/>
-              <circle cx="120.2" cy="88.8" r="1.1" fill="#FFFDF6"/>
-              <circle cx="142.2" cy="88.8" r="1.1" fill="#FFFDF6"/>
-              <ellipse cx="113" cy="99" rx="6.5" ry="3.6" fill="#F7B9C6" opacity=".85"/>
-              <ellipse cx="147" cy="99" rx="6.5" ry="3.6" fill="#F7B9C6" opacity=".85"/>
-              <path d="M125 98 Q130 103 135 98" fill="none" stroke="#8B5E4C" stroke-width="2.2" stroke-linecap="round"/>
-            </g>
-            <g>
-              <path d="M118 124 Q130 118 142 124 L147 150 Q130 159 113 150 Z" fill="url(#pouchG)" stroke="#E4B93F" stroke-width="2"/>
-              <rect x="116" y="122" width="28" height="6" rx="3" fill="#F2C24B"/>
-              <path d="M124 122 q-4 -6 -9 -5 M136 122 q4 -6 9 -5" fill="none" stroke="#E4B93F" stroke-width="2" stroke-linecap="round"/>
-              <path d="M130 143 c-4 -4.5 -10 -2 -10 2.5 0 4 6 7 10 10 4 -3 10 -6 10 -10 0 -4.5 -6 -7 -10 -2.5z" fill="#F7A8BC"/>
-              <ellipse cx="113" cy="140" rx="6" ry="4.5" fill="#FBEADF" stroke="#EED8C4" stroke-width="1.5"/>
-              <ellipse cx="147" cy="140" rx="6" ry="4.5" fill="#FBEADF" stroke="#EED8C4" stroke-width="1.5"/>
-            </g>
-            <g>
-              <rect x="100" y="178" width="60" height="24" rx="12" fill="#E8F1E9" stroke="#BFDCC8" stroke-width="1.5"/>
-              <text x="130" y="194" text-anchor="middle" font-family="Jua, Pretendard Variable, Pretendard, sans-serif" font-size="13" fill="#24553C">2027</text>
-            </g>
-          </svg>
+        <div class="hero-char">
+          <img src="assets/owl-mascot.png" alt="밤송이를 안고 있는 아기 부엉이 캐릭터" width="512" height="512" fetchpriority="high">
         </div>
         <h1 class="hero-title" id="hero-title" tabindex="-1">
           <span class="t-year">2027년</span> 신년사주 보고<br>주변에 누가 귀인인지 알아보세요
@@ -1005,6 +1191,16 @@ body.shared-mode #btn-clear{ display:none !important; }
           <span class="fc-foot-mark">丁未</span>
         </footer>
       </article>
+
+      <!-- 1.5) 밤송이 부엉이 CTA — 27년에 제일 궁금한 거 묻기 -->
+      <section class="card cta-card" id="cta-card" aria-labelledby="cta-title">
+        <div class="cta-owl"><img src="assets/owl-mascot.png" alt="밤송이를 안고 있는 아기 부엉이 캐릭터" width="512" height="512" loading="lazy"></div>
+        <p class="cta-kicker">밤송이 부엉이에게</p>
+        <h2 class="cta-title" id="cta-title">27년에 제일 궁금한 거,<br><b>내가 풀어볼게</b></h2>
+        <p class="cta-sub">주제를 고르고 고민 한 줄 적으면 —<br>맞춤 한 줄 답과 내일 아침 예고가 도착해요</p>
+        <button type="button" class="btn btn-cta" id="btn-cta">27년에 제일 궁금한 거 뭐야? 내가 풀어볼게</button>
+        <button type="button" class="cta-daily" id="cta-daily">🌅 오늘 아침 한 줄 보러 가기</button>
+      </section>
 
       <!-- 2) 다정하게 풀어 읽는 2027 운세 -->
       <section class="card story-card" id="story-card" aria-labelledby="story-title">
@@ -1163,6 +1359,151 @@ body.shared-mode #btn-clear{ display:none !important; }
       <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="10.5" x2="15.4" y2="6.5"/><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/></svg>
     </button>
   </section>
+  <!-- ══════════ 부엉이에게 묻기 (뒷페이지) ══════════ -->
+  <section id="screen-ask" class="screen" aria-label="밤송이 부엉이에게 묻기" hidden>
+    <div class="ask-layout">
+      <div class="ask-topbar">
+        <button type="button" class="back-btn" id="btn-ask-back">← 내 2027 결과로</button>
+        <span class="ask-free-note">고민 한 줄 · 전부 무료</span>
+      </div>
+
+      <header class="card ask-hero">
+        <div class="ask-hero-owl"><img src="assets/owl-mascot.png" alt="" width="512" height="512"></div>
+        <p class="ask-kicker">밤송이 부엉이에게</p>
+        <h1 class="ask-title" id="ask-title" tabindex="-1">27년에 제일 궁금한 거 뭐야?<br>내가 풀어볼게</h1>
+        <p class="ask-sub">내 사주를 다시 보고, 네 고민에 꼭 맞는 한 줄로 답해줄게.</p>
+      </header>
+
+      <form class="card ask-form" id="ask-form" novalidate autocomplete="off">
+        <fieldset class="field">
+          <legend class="field-label">어떤 게 제일 궁금해? <em>하나만 골라줘</em></legend>
+          <div class="topic-grid" role="group" aria-label="주제 선택">
+            <button type="button" class="topic-chip" data-topic="돈" aria-pressed="false"><span class="tc-emoji" aria-hidden="true">💰</span>돈</button>
+            <button type="button" class="topic-chip" data-topic="일" aria-pressed="false"><span class="tc-emoji" aria-hidden="true">💼</span>일</button>
+            <button type="button" class="topic-chip" data-topic="연애" aria-pressed="false"><span class="tc-emoji" aria-hidden="true">💗</span>연애</button>
+            <button type="button" class="topic-chip" data-topic="관계" aria-pressed="false"><span class="tc-emoji" aria-hidden="true">🤝</span>관계</button>
+          </div>
+        </fieldset>
+
+        <div class="field">
+          <label class="field-label" for="ask-text">고민을 편하게 적어줘 <em>짧아도 괜찮아</em></label>
+          <textarea id="ask-text" class="field-input ask-textarea" rows="3" maxlength="200" placeholder="예) 회사 옮길까? / 올해 연애운은? / 목돈 생기면 뭐부터 해야 해?"></textarea>
+          <p class="ask-count" id="ask-count">0/200</p>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="ask-date">결정해야 할 날이 있어? <em>선택 · D-day</em></label>
+          <div class="ask-date-row">
+            <input type="date" id="ask-date" class="field-input ask-date">
+            <span class="dday-chip" id="ask-dday" hidden></span>
+          </div>
+        </div>
+
+        <p class="form-error" id="ask-error" role="alert" hidden></p>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary btn-big" id="btn-ask-submit">부엉이에게 물어보기</button>
+        </div>
+        <p class="form-note">적은 고민은 이 기기의 브라우저에만 저장되고 어디로도 전송되지 않아요. 재미로 보는 한 줄 답이에요.</p>
+      </form>
+
+      <section class="card answer-card" id="answer-card" aria-live="polite" aria-label="부엉이의 한 줄 답" hidden>
+        <div class="answer-head">
+          <span class="answer-owl"><img src="assets/owl-expr-wave.webp" alt="" width="192" height="192"></span>
+          <div>
+            <p class="answer-kicker">부엉이의 한 줄 답</p>
+            <p class="answer-meta" id="answer-meta"></p>
+          </div>
+        </div>
+        <p class="answer-q" id="answer-q"></p>
+        <p class="answer-line" id="answer-line"></p>
+        <div class="tomorrow-box">
+          <p class="tomorrow-kicker">🌅 내일 아침 예고</p>
+          <p class="tomorrow-text" id="answer-tomorrow"></p>
+        </div>
+      </section>
+
+      <section class="card notif-card" id="notif-card" aria-label="아침 한마디 알림 안내" hidden>
+        <div class="notif-head">
+          <span class="notif-owl"><img src="assets/owl-expr-wow.webp" alt="" width="192" height="192"></span>
+          <p class="notif-title">내일 아침, 이 고민 기준으로 한마디 보낼까?</p>
+        </div>
+        <p class="notif-sub">딱 필요할 때만 보낼게. 이 안내는 지금 한 번만 보여줄게.</p>
+        <div class="notif-actions" id="notif-actions">
+          <button type="button" class="btn btn-primary btn-big" id="notif-yes">네, 보내줄래요</button>
+          <button type="button" class="btn btn-text" id="notif-no">지금은 괜찮아</button>
+        </div>
+        <p class="notif-note" id="notif-note" hidden></p>
+        <p class="home-tip" id="notif-home-tip" hidden>📲 아이폰 사파리 아래 공유 버튼 → 「홈 화면에 추가」. 홈 화면에 추가하면 아침 한 줄을 앱처럼 바로 열 수 있어.</p>
+      </section>
+
+      <section class="card loop-card" id="loop-card" aria-labelledby="loop-title">
+        <header class="loop-head">
+          <p class="sec-lbl">매일의 밤송이</p>
+          <h2 id="loop-title">아침엔 한 줄, 저녁엔 안부 한마디</h2>
+        </header>
+
+        <div class="morning-card" id="morning-card">
+          <div class="mc-top">
+            <span class="mc-owl"><img id="morning-owl" src="assets/owl-expr-peek.webp" alt="" width="192" height="192"></span>
+            <p class="mc-title">오늘 나를 아끼는 한 줄 도착했어</p>
+          </div>
+          <p class="mc-line"><span id="morning-line"></span><span class="mc-from" id="morning-from" hidden></span></p>
+          <div class="mc-mission">
+            <p class="mc-mission-k">오늘의 소소한 미션 하나</p>
+            <p class="mc-mission-t" id="morning-mission"></p>
+          </div>
+          <button type="button" class="btn btn-ghost mc-btn" id="btn-morning-done">확인했어요</button>
+        </div>
+
+        <div class="evening-card" id="evening-card">
+          <div class="ec-top">
+            <span class="ec-owl"><img id="evening-owl" src="assets/owl-expr-hug.webp" alt="" width="192" height="192"></span>
+            <p class="ec-title">오늘 어땠어? 이모지 하나로만 알려줘</p>
+          </div>
+          <div class="emoji-row" id="emoji-row" role="group" aria-label="오늘 기분 이모지 고르기">
+            <button type="button" class="emoji-btn" data-mood="😊" aria-pressed="false"><span class="eb-e" aria-hidden="true">😊</span><span class="eb-l">좋아</span></button>
+            <button type="button" class="emoji-btn" data-mood="🙂" aria-pressed="false"><span class="eb-e" aria-hidden="true">🙂</span><span class="eb-l">괜찮아</span></button>
+            <button type="button" class="emoji-btn" data-mood="😐" aria-pressed="false"><span class="eb-e" aria-hidden="true">😐</span><span class="eb-l">그냥</span></button>
+            <button type="button" class="emoji-btn" data-mood="😔" aria-pressed="false"><span class="eb-e" aria-hidden="true">😔</span><span class="eb-l">지쳤어</span></button>
+            <button type="button" class="emoji-btn" data-mood="😤" aria-pressed="false"><span class="eb-e" aria-hidden="true">😤</span><span class="eb-l">속상해</span></button>
+          </div>
+          <div class="evening-reply" id="evening-reply" hidden>
+            <span class="er-owl"><img id="evening-owl-img" src="assets/owl-expr-happy.webp" alt="" width="192" height="192"></span>
+            <div>
+              <p class="er-line" id="evening-line"></p>
+              <p class="er-reward" id="evening-reward"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="rhythm-card" id="rhythm-card">
+          <div class="rh-top">
+            <p class="rh-title">7일 리듬</p>
+            <p class="rh-streak" id="rhythm-streak"></p>
+          </div>
+          <div class="rh-bar" aria-hidden="true"><i id="rhythm-bar-fill"></i></div>
+          <div class="rh-stamps" id="rhythm-stamps" aria-label="7일 스탬프"></div>
+          <div class="rh-foot">
+            <p class="rh-chestnut">🌰 누적 밤톨 <b id="rhythm-chestnuts">0개</b> <span>무료 보상</span></p>
+            <p class="rh-paid">저녁 안부를 남기면 하루 1개씩, 무료로 쌓이는 밤톨이에요.</p>
+          </div>
+        </div>
+
+        <div class="suda-card" id="suda-card">
+          <span class="suda-art"><img src="assets/suda-ticket.webp" alt="" width="211" height="200"></span>
+          <div class="suda-body">
+            <p class="suda-title">밤톨이 수다권 <span class="suda-badge">유료 · 준비 중</span></p>
+            <p class="suda-desc">위의 🌰 밤톨은 무료 보상이라 결제 상품과는 따로 쌓여요. 밤톨이 수다권은 부엉이와 고민을 길게 나누는 유료 상품이고, 지금은 결제가 연결되어 있지 않아요.</p>
+          </div>
+        </div>
+
+        <p class="widget-hint" id="widget-hint" hidden>🔥 사흘째 왔어! 홈 화면에 추가하면 아침 한 줄을 위젯처럼 열자마자 볼 수 있어.<small>아이폰 사파리: 아래 공유 버튼 → 「홈 화면에 추가」</small></p>
+      </section>
+    </div>
+
+    <p class="tiny-foot">이 한 줄 답은 재미와 참고를 위한 콘텐츠이며, 의료·법률·투자 등 중요한 결정의 근거가 되지 않아요.</p>
+  </section>
+
 </main>
 
 <!-- ══════════ 지인 추가 모달 ══════════ -->
@@ -2213,7 +2554,7 @@ body.shared-mode #btn-clear{ display:none !important; }
 
   var nameInput, yearSel, monthSel, daySel, hourSel, formError, segBtns;
   var afName, afYear, afMonth, afDay, addError;
-  var inputScreen, resultScreen;
+  var inputScreen, resultScreen, askScreen;
   var uiReady = (typeof document !== 'undefined') && !!document.getElementById('fortune-form');
   function daysInMonth(y, m) { return new Date(y, m, 0).getDate(); }
 
@@ -2465,15 +2806,11 @@ body.shared-mode #btn-clear{ display:none !important; }
   }
 
   function switchScreen(name) {
-    if (name === 'result') {
-      inputScreen.hidden = true;
-      resultScreen.hidden = false;
-      state.view = 'result';
-    } else {
-      resultScreen.hidden = true;
-      inputScreen.hidden = false;
-      state.view = 'input';
-    }
+    // 'input' · 'result' · 'ask'(부엉이에게 묻기 뒷페이지)
+    inputScreen.hidden = name !== 'input';
+    resultScreen.hidden = name !== 'result';
+    if (askScreen) askScreen.hidden = name !== 'ask';
+    state.view = name === 'input' ? 'input' : 'result'; // 새로고침해도 결과 화면으로 복귀
   }
 
 
@@ -3273,7 +3610,7 @@ body.shared-mode #btn-clear{ display:none !important; }
 
   /* ── 공식 Kakao JavaScript SDK (카카오톡 친구 선택창 + 피드 카드) ── */
   var KAKAO_JS_KEY = '93b7ac46439937822bf18327ad906b0a';
-  var KAKAO_OG_IMAGE = 'https://aykwon74.github.io/saju-2027/kakao-thumb.png?v=2';
+  var KAKAO_OG_IMAGE = 'https://aykwon74.github.io/saju-2027/kakao-thumb.png?v=3';
   function ensureKakao() {
     if (!window.Kakao) return false;
     if (!window.Kakao.isInitialized()) {
@@ -3423,6 +3760,532 @@ body.shared-mode #btn-clear{ display:none !important; }
     if (lastFocus && lastFocus.focus) { try { lastFocus.focus({ preventScroll: true }); } catch (e) {} }
   }
 
+  /* ══════════ 10.5. 밤송이 부엉이 · 내 고민 CTA · 매일 루프 ══════════ */
+  /*
+    [저장 위치 — 전부 이 브라우저(localStorage)에만]
+      saju2027.owl.v1     : 매일 루프 상태(연속 방문 · 날짜별 기록 · 무료 밤톨 · 마지막 고민/답 · 알림 안내 1회 노출 여부)
+      saju2027.events.v1  : 익명 이벤트 큐 (cta_submit · d1_return · decision_date_set)
+    [외부 서버 미연결 — 투명하게 명시]
+      이 익명 이벤트는 외부 수집 서버로 전송되지 않는다. 이 브라우저의 localStorage 큐에만 쌓이고,
+      나중에 수집기가 생기면 window.sajuTrack(name, props) 훅을 그대로 연결하면 된다.
+      (window.__sajuEventSink = function(name, props){...} 를 정의해 두면 호출할 때 함께 넘겨준다.)
+    [결제 미연결]
+      '밤톨이 수다권'은 유료 상품 자리만 보여 주고 실제 결제(PG)는 연결되어 있지 않다.
+      무료 보상용 '밤톨'(저녁 안부 1회 = 1개)과 유료 수다권은 저장값·표시 모두 분리되어 있다.
+  */
+  var OWL_KEY = 'saju2027.owl.v1';
+  var OWL_EVENT_KEY = 'saju2027.events.v1';
+  var OWL_EVENT_MAX = 200;
+  var owlState = null;
+  var askTopic = '';
+  var askScrollBack = 0;
+
+  var OWL_MORNING_LINES = [
+    '오늘은 남보다 나를 먼저 챙겨줘. 네 하루의 주인은 너니까.',
+    '잘 안 풀리는 날은, 잘하고 있는 것 하나만 떠올려 봐.',
+    '오늘의 너는 어제의 너보다 조금 더 괜찮은 사람이야.',
+    '숨을 한 번 깊게 쉬고, 제일 급한 일 하나만 먼저 해.',
+    '남에게 친절한 만큼, 오늘은 나한테도 한 번 친절하게.',
+    '기분이 가라앉으면 따뜻한 물 한 잔부터. 작은 게 사람을 살려.',
+    '오늘 눈에 들어온 좋은 것 하나만 기억해 둬. 그게 오늘의 운이야.',
+    '서두르지 않아도 돼. 지금 속도가 너한테 맞는 속도야.',
+    '거절해도 미움받지 않아. 오늘은 아니요 한 번쯤 해도 괜찮아.',
+    '네가 애쓴 건 다 보여. 안 보여도 부엉이는 알고 있어.',
+    '오늘은 나를 위해 10분만 써 봐. 그 10분이 하루를 바꿔.',
+    '잘되는 날만 잘되면 돼. 안되는 날은 넘어가도 괜찮아.'
+  ];
+  var OWL_MISSIONS = [
+    '따뜻한 물 한 컵 천천히 마시기',
+    '휴대폰 5분만 내려놓고 창밖 보기',
+    '오늘 제일 쉬운 일 하나만 먼저 끝내기',
+    '잘한 일 세 가지를 머릿속에 꼽아보기',
+    '누군가에게 짧게 안부 한마디 보내기',
+    '걸을 때 어깨 한 번 펴고 숨 크게 쉬기',
+    '책상 위 한 칸만 치워 보기',
+    '좋아하는 노래 한 곡 끝까지 듣기',
+    '지금 기분을 한 단어로 적어보기',
+    '미뤄둔 일 하나만 5분만 시작해 보기',
+    '나를 칭찬하는 말 한 번 소리 내어 해보기',
+    '오늘은 10시 전에 불 끄고 눕기'
+  ];
+  var OWL_MOODS = [
+    { emoji: '😊', label: '좋아', expr: 'happy', lines: [
+      '오늘 좋았던 그 감각, 몸이 기억해. 그대로 잘 자렴.',
+      '좋은 날은 오래 기억해 둬. 부엉이가 대신 적어 둘게.'
+    ] },
+    { emoji: '🙂', label: '괜찮아', expr: 'hug', lines: [
+      '괜찮다는 말, 오늘은 든든하게 들려. 잘 흘러가고 있어.',
+      '그냥 그런 날도 쌓이면 그게 좋은 한 달이 돼.'
+    ] },
+    { emoji: '😐', label: '그냥', expr: 'peek', lines: [
+      '아무 일도 없던 날을 무사히 넘긴 것도 큰 일이야.',
+      '그냥 그런 날엔 따뜻한 물 한 잔. 오늘도 수고했어.'
+    ] },
+    { emoji: '😔', label: '지쳤어', expr: 'sleep', lines: [
+      '많이 지쳤구나. 오늘은 일찍 누워, 나머지 일은 내일의 너에게 맡겨.',
+      '지칠 만큼 애썼다는 뜻이야. 오늘은 그거 하나만 기억해.'
+    ] },
+    { emoji: '😤', label: '속상해', expr: 'cry', lines: [
+      '속상한 마음 그대로 둬도 괜찮아. 부엉이가 옆에 있어줄게.',
+      '다 얘기하지 않아도 보여. 오늘은 푹 쉬어.'
+    ] }
+  ];
+  var OWL_TOPIC_DATA = {
+    '돈': {
+      answers: [
+        '{addr}2027년 돈은 크게 한 번보다, {bestMonth}월처럼 기운이 열리는 달에 나눠 들어와. 그때 들어온 돈은 반으로 쪼개서 절반은 손대지 않는 통장에 넣어둬 — 그게 올해 제일 큰 재테크야.',
+        '{addr}2027년의 한 줄은 “{headline}”. 그래서 돈은 서두르는 쪽보다 {bestMonth}월을 기다렸다 움직이는 쪽이 이겨. 지금 고민하는 그 지출, 4주만 미뤄보면 절반은 안 사게 될 거야.',
+        '{addr}밤송이 부엉이가 보기엔, {weak} 기운을 채울 때 돈이 따라오는 해야. {bestMonth}월에 들어오는 기회는 욕심내지 말고 딱 하나만 잡아. 가진 걸 지키는 쪽이 올해는 더 이득이야.'
+      ],
+      tomorrows: [
+        '어제 그 돈 고민 기억나? 오늘은 통장 하나만 열어서 고정지출 3개만 확인해 봐 — 그게 오늘의 제일 쉬운 돈 벌기야.',
+        '어제 그 돈 고민, 오늘 딱 하나만 해보자. 안 쓰는 구독 결제 하나만 끊어보기 — 작은 구멍부터 막는 게 순서야.',
+        '어제 물어본 그 돈 이야기, 오늘은 이번 달 꼭 나가는 돈만 종이에 적어봐. 눈에 보이면 덜 새어 나가.'
+      ]
+    },
+    '일': {
+      answers: [
+        '{addr}2027년 일은 {bestMonth}월에 판이 바뀌어. 지금 고민하는 그 선택, 결과보다 어디로 가는 선택인지를 먼저 봐 — {weak} 기운을 채워주는 쪽이 일이 술술 풀려.',
+        '{addr}올해의 {nick} 기운은 한 번 붙으면 오래 가는 사람이야. 올해 일은 지금 자리에서 이름을 더 얻는 쪽이 새로 뛰는 쪽보다 이득이 커. {bestMonth}월에 그 기회가 와.',
+        '{addr}밤송이 부엉이는 2027년의 한 줄 “{headline}”, 이 말을 기억해 둘게. 일은 {bestMonth}월까지는 실력을 쌓고, 그 뒤에 보여줘 — 조급해하지 않아도 돼.'
+      ],
+      tomorrows: [
+        '어제 그 일 고민, 오늘은 제일 작은 일 하나만 끝내 봐. 하나 끝내면 다음 게 저절로 따라와.',
+        '어제 말한 그 일 이야기, 오늘은 10분만 적어봐. 내가 잘하는 것 하나, 하기 싫은 것 하나.',
+        '어제의 그 고민, 오늘은 그 일과 관련된 사람에게 짧게 안부만 보내봐. 문이 그렇게 열리기도 해.'
+      ]
+    },
+    '연애': {
+      answers: [
+        '{addr}2027년 인연운은 {bestMonth}월에 반짝 열려. 운명 같은 사람보다, 곁에 오래 앉아 있어 주는 사람을 봐 — 그게 {weak} 기운이 발라주는 방향이야.',
+        '{addr}2027년은 표현을 아끼면 상대가 모를 수 있어. 올해는 먼저 한 걸음 다가가는 쪽이 유리하고, {bestMonth}월에 그 신호가 와.',
+        '{addr}연애에서 제일 예쁜 건 솔직함이야. 2027년엔 {bestMonth}월에 마음을 편하게 꺼내 보여줘 — 그때가 가장 빛나는 달이야.'
+      ],
+      tomorrows: [
+        '어제 그 마음, 오늘은 그 사람 생각이 날 때 제일 먼저 든 말 한 줄을 적어봐. 그게 하고 싶은 말이야.',
+        '어제 그 연애 고민, 오늘은 따뜻한 말 한마디만 먼저 건네봐. 짧아도 충분해.',
+        '어제 물어본 그 마음, 오늘은 내가 바라는 걸 딱 한 가지로 적어봐. 바라는 걸 알아야 보여.'
+      ]
+    },
+    '관계': {
+      answers: [
+        '{addr}2027년 사람운은 {bestMonth}월에 가장 맑아. 지금 힘든 그 관계, 상대를 바꾸려 하기보다 거리 한 걸음만 조절해 봐 — 그게 {weak} 기운을 아끼는 일이야.',
+        '{addrTo} 귀인은 가까운 사람 중에 있어. 올해는 {bestMonth}월에 먼저 안부를 건네는 쪽이 이득이야. 한 명이면 충분해.',
+        '{addr}밤송이 부엉이가 보기엔, 사람에게 오래 마음 쓰는 사람이야. 그 마음을 모두에게 나누지 말고, {bestMonth}월엔 나를 채워주는 한 사람에게만 집중해 봐.'
+      ],
+      tomorrows: [
+        '어제 그 사람 이야기, 오늘은 딱 한 사람에게만 안부를 보내봐. 그 한 명이면 충분해.',
+        '어제 그 관계 고민, 오늘은 그 사람이 아니라 나를 먼저 챙겨줘. 10분만 나를 위해 써.',
+        '어제 물어본 그 마음, 오늘은 아니요 한 번쯤 해도 괜찮다는 걸 기억해.'
+      ]
+    }
+  };
+
+  function owlHash(str) {
+    var s = String(str), hh = 0;
+    for (var i = 0; i < s.length; i++) hh = (hh * 31 + s.charCodeAt(i)) >>> 0;
+    return hh;
+  }
+  function owlDateStr(d) {
+    var m = d.getMonth() + 1, dd = d.getDate();
+    return d.getFullYear() + '-' + (m < 10 ? '0' : '') + m + '-' + (dd < 10 ? '0' : '') + dd;
+  }
+  function owlToday() { return owlDateStr(new Date()); }
+  function owlShift(dateStr, delta) {
+    var q = dateStr.split('-');
+    var d = new Date(+q[0], +q[1] - 1, +q[2]);
+    d.setDate(d.getDate() + delta);
+    return owlDateStr(d);
+  }
+  function owlDayDiff(a, b) {
+    var qa = a.split('-'), qb = b.split('-');
+    return Math.round((Date.UTC(+qb[0], +qb[1] - 1, +qb[2]) - Date.UTC(+qa[0], +qa[1] - 1, +qa[2])) / 86400000);
+  }
+  function owlMoodOf(emoji) {
+    for (var i = 0; i < OWL_MOODS.length; i++) if (OWL_MOODS[i].emoji === emoji) return OWL_MOODS[i];
+    return OWL_MOODS[1];
+  }
+  function owlDdayLabel(dateStr) {
+    var dd = owlDayDiff(owlToday(), dateStr);
+    if (dd > 0) return 'D-' + dd;
+    if (dd === 0) return 'D-day';
+    return 'D+' + (-dd);
+  }
+  function owlDdaySentence(dd) {
+    if (dd > 0) return ' 결정할 날까지 ' + dd + '일 남았어. 그날, 제일 먼저 든 생각을 믿어도 돼.';
+    if (dd === 0) return ' 오늘이 그 결정할 날이야. 제일 먼저 든 생각을 믿어봐.';
+    if (dd < 0) return ' 결정일이 ' + (-dd) + '일 지났구나. 마음이 이미 답을 알고 있을지도 몰라.';
+    return '';
+  }
+  function owlCtx(res) {
+    var c = { addr: '', addrTo: '너에게', nick: '밤송이 부엉이', headline: '한 걸음씩 쌓는 해', bestMonth: '봄', weak: '토' };
+    if (res) {
+      if (res.inp && res.inp.name) { c.addr = res.inp.name + ', '; c.addrTo = res.inp.name + '에게'; }
+      if (res.nickname) c.nick = res.nickname;
+      if (res.headline) c.headline = res.headline;
+      if (res.months && res.months.best && res.months.best.length) c.bestMonth = String(res.months.best[0].m);
+      if (res.gaewoon && res.gaewoon.weakEl) c.weak = res.gaewoon.weakEl;
+    }
+    return c;
+  }
+  function owlFill(tpl, c) {
+    return String(tpl).replace(/\{(\w+)\}/g, function (mt, k) { return (k in c) ? c[k] : mt; });
+  }
+  function owlBuildAnswer(topic, text, date) {
+    var data = OWL_TOPIC_DATA[topic] || OWL_TOPIC_DATA['관계'];
+    var ctx = owlCtx(currentRes);
+    var seed = owlHash(topic + '|' + String(text || '').trim());
+    var answer = owlFill(data.answers[seed % data.answers.length], ctx);
+    var dd = date ? owlDayDiff(owlToday(), date) : null;
+    if (date) answer += owlDdaySentence(dd);
+    var tomorrow = owlFill(data.tomorrows[seed % data.tomorrows.length], ctx);
+    return { topic: topic, text: text, date: date || null, dd: dd, answer: answer, tomorrow: tomorrow };
+  }
+
+  /* ── 익명 이벤트 (localStorage 큐 + window.sajuTrack 훅) ── */
+  function sajuTrack(name, props) {
+    var ev = { name: String(name), ts: Date.now(), props: props || {} };
+    try {
+      var q = [];
+      try { q = JSON.parse(localStorage.getItem(OWL_EVENT_KEY) || '[]'); } catch (e) { q = []; }
+      if (!Array.isArray(q)) q = [];
+      q.push(ev);
+      if (q.length > OWL_EVENT_MAX) q = q.slice(q.length - OWL_EVENT_MAX);
+      localStorage.setItem(OWL_EVENT_KEY, JSON.stringify(q));
+    } catch (e) {}
+    // 외부 수집 서버 미연결 — 아래 훅은 로컬 호출용으로만 열려 있다.
+    if (typeof window !== 'undefined' && typeof window.__sajuEventSink === 'function') {
+      try { window.__sajuEventSink(ev.name, ev.props); } catch (e) {}
+    }
+    return ev;
+  }
+
+  function owlLoad() {
+    var s = null;
+    try { s = JSON.parse(localStorage.getItem(OWL_KEY) || 'null'); } catch (e) { s = null; }
+    if (!s || typeof s !== 'object') s = {};
+    if (!s.days || typeof s.days !== 'object') s.days = {};
+    if (typeof s.chestnuts !== 'number') s.chestnuts = 0;
+    if (typeof s.streak !== 'number') s.streak = 0;
+    if (typeof s.firstDate !== 'string') s.firstDate = '';
+    if (typeof s.lastDate !== 'string') s.lastDate = '';
+    if (typeof s.notifPrompted !== 'boolean') s.notifPrompted = false;
+    if (!s.ask || typeof s.ask !== 'object') s.ask = null;
+    return s;
+  }
+  function owlSave() { try { localStorage.setItem(OWL_KEY, JSON.stringify(owlState)); } catch (e) {} }
+  function owlDayRec(dateStr) {
+    if (!owlState.days[dateStr] || typeof owlState.days[dateStr] !== 'object') owlState.days[dateStr] = {};
+    return owlState.days[dateStr];
+  }
+  function owlTouchVisit() {
+    var t = owlToday();
+    if (owlState.lastDate === t) return;
+    var prev = owlState.lastDate;
+    if (!owlState.firstDate) owlState.firstDate = t;
+    if (prev && owlDayDiff(prev, t) === 1) {
+      owlState.streak = (owlState.streak || 0) + 1;
+      sajuTrack('d1_return', { streak: owlState.streak });
+    } else {
+      owlState.streak = 1;
+    }
+    owlState.lastDate = t;
+    owlSave();
+  }
+  function owlCycle() {
+    var t = owlToday();
+    if (!owlState.firstDate) {
+      return { start: t, stamps: [{ date: t, filled: false, today: true }], done: 0 };
+    }
+    var idx = Math.max(0, owlDayDiff(owlState.firstDate, t));
+    var cycleStart = idx - (idx % 7);
+    var startDate = owlShift(owlState.firstDate, cycleStart);
+    var stamps = [], done = 0;
+    for (var i = 0; i < 7; i++) {
+      var ds = owlShift(startDate, i);
+      var rec = owlState.days[ds];
+      var filled = !!(rec && (rec.evening || rec.morningSeen));
+      if (filled) done++;
+      stamps.push({ date: ds, filled: filled, today: ds === t });
+    }
+    return { start: startDate, stamps: stamps, done: done };
+  }
+  function owlMorningToday() {
+    var t = owlToday();
+    var a = owlState.ask;
+    if (a && a.day && a.day < t && a.tomorrow) {
+      return { line: a.tomorrow, from: '어제 남긴 ' + (a.topic ? '「' + a.topic + '」 ' : '') + '고민에 이어서', ask: true };
+    }
+    return { line: OWL_MORNING_LINES[owlHash(t) % OWL_MORNING_LINES.length], from: '', ask: false };
+  }
+  function owlMissionToday() {
+    return OWL_MISSIONS[owlHash('mission|' + owlToday()) % OWL_MISSIONS.length];
+  }
+
+  /* ── 렌더 ── */
+  function renderOwlLoop() {
+    var t = owlToday();
+    var rec = owlState.days[t] || {};
+    var m = owlMorningToday();
+    if ($('morning-line')) $('morning-line').textContent = m.line;
+    var fromEl = $('morning-from');
+    if (fromEl) { fromEl.textContent = m.from; fromEl.hidden = !m.from; }
+    if ($('morning-mission')) $('morning-mission').textContent = owlMissionToday();
+    var mBtn = $('btn-morning-done');
+    if (mBtn) {
+      mBtn.textContent = rec.morningSeen ? '확인 완료 ✓' : '확인했어요';
+      mBtn.disabled = !!rec.morningSeen;
+      if (rec.morningSeen) mBtn.classList.add('is-done'); else mBtn.classList.remove('is-done');
+    }
+    if ($('morning-owl')) $('morning-owl').src = 'assets/owl-expr-' + (rec.morningSeen ? 'happy' : 'peek') + '.webp';
+
+    var ev = rec.evening || '';
+    var eBtns = document.querySelectorAll('#emoji-row .emoji-btn');
+    for (var i = 0; i < eBtns.length; i++) {
+      eBtns[i].setAttribute('aria-pressed', eBtns[i].getAttribute('data-mood') === ev ? 'true' : 'false');
+    }
+    var reply = $('evening-reply');
+    if (reply) {
+      if (ev) {
+        var mood = owlMoodOf(ev);
+        reply.hidden = false;
+        if ($('evening-line')) $('evening-line').textContent = mood.lines[owlHash(t + ev) % mood.lines.length];
+        if ($('evening-owl-img')) $('evening-owl-img').src = 'assets/owl-expr-' + mood.expr + '.webp';
+        if ($('evening-reward')) $('evening-reward').textContent = '🌰 밤톨 1개 적립! (무료 보상) · 누적 ' + owlState.chestnuts + '개';
+      } else {
+        reply.hidden = true;
+      }
+    }
+    if ($('evening-owl')) $('evening-owl').src = 'assets/owl-expr-' + (ev ? owlMoodOf(ev).expr : 'hug') + '.webp';
+
+    var cyc = owlCycle();
+    var stamps = $('rhythm-stamps');
+    if (stamps) {
+      stamps.textContent = '';
+      for (var s = 0; s < cyc.stamps.length; s++) {
+        var st = cyc.stamps[s];
+        var cell = el('div', 'stamp' + (st.filled ? ' is-done' : '') + (st.today ? ' is-today' : ''));
+        cell.appendChild(el('i', '', st.filled ? '🌰' : String(s + 1)));
+        cell.appendChild(el('small', '', st.today ? '오늘' : (s + 1) + '일'));
+        stamps.appendChild(cell);
+      }
+    }
+    if ($('rhythm-bar-fill')) $('rhythm-bar-fill').style.width = Math.round(cyc.done / 7 * 100) + '%';
+    if ($('rhythm-streak')) $('rhythm-streak').textContent = '🔥 연속 ' + owlState.streak + '일 · 이번 7일 ' + cyc.done + '/7';
+    if ($('rhythm-chestnuts')) $('rhythm-chestnuts').textContent = owlState.chestnuts + '개';
+    var wh = $('widget-hint');
+    if (wh) wh.hidden = !(owlState.streak >= 3); // 위젯·홈화면 안내는 3일 연속 방문자에게만
+
+    var ctaDaily = $('cta-daily');
+    if (ctaDaily) {
+      ctaDaily.textContent = rec.evening
+        ? '🌰 오늘의 밤송이 완료 · 7일 리듬 ' + cyc.done + '/7 보기'
+        : (rec.morningSeen ? '🌙 오늘 저녁 안부 남기러 가기' : '🌅 오늘 아침 한 줄 보러 가기');
+    }
+  }
+
+  function updateAskChips() {
+    var chips = document.querySelectorAll('.topic-chip');
+    for (var i = 0; i < chips.length; i++) {
+      chips[i].setAttribute('aria-pressed', chips[i].getAttribute('data-topic') === askTopic ? 'true' : 'false');
+    }
+  }
+  function updateAskCount() {
+    var t = $('ask-text');
+    if (t && $('ask-count')) $('ask-count').textContent = String((t.value || '').length) + '/200';
+  }
+  function updateDdayChip() {
+    var dt = $('ask-date'), chip = $('ask-dday');
+    if (!dt || !chip) return;
+    if (dt.value) { chip.textContent = owlDdayLabel(dt.value); chip.hidden = false; }
+    else chip.hidden = true;
+  }
+  function showAnswer(a) {
+    var card = $('answer-card');
+    if (!card) return;
+    card.hidden = false;
+    $('answer-q').textContent = a.text;
+    $('answer-line').textContent = a.answer;
+    $('answer-meta').textContent = a.topic + (a.date ? ' · ' + owlDdayLabel(a.date) : ' ') + ' · 2027 정미년';
+    $('answer-tomorrow').textContent = '내일 아침, 이 고민 기준으로 한마디 보내줄게. 「' + a.tomorrow + '」';
+  }
+  function renderAsk() {
+    var a = owlState.ask;
+    if (a) {
+      if (a.topic) askTopic = a.topic;
+      var tx = $('ask-text');
+      if (tx && !tx.value && a.text) tx.value = a.text;
+      var dt = $('ask-date');
+      if (dt && !dt.value && a.date) dt.value = a.date;
+      showAnswer(a);
+    }
+    updateAskChips();
+    updateAskCount();
+    updateDdayChip();
+  }
+  function maybeShowNotifPrompt() {
+    if (owlState.notifPrompted) return; // 풀이 직후 딱 1회만
+    owlState.notifPrompted = true;
+    owlSave();
+    $('notif-card').hidden = false;
+    $('notif-actions').hidden = false;
+    $('notif-note').hidden = true;
+    $('notif-home-tip').hidden = true;
+  }
+  function owlNotifReply(kind) {
+    var note = $('notif-note');
+    $('notif-actions').hidden = true;
+    note.hidden = false;
+    note.classList.remove('is-muted');
+    if (kind === 'no') {
+      note.classList.add('is-muted');
+      note.textContent = '알겠어. 다음에 이 페이지를 열면, 아침 한 줄이 제일 위에서 기다리고 있을게 🌰';
+      return;
+    }
+    var canNotify = (typeof window !== 'undefined') && ('Notification' in window);
+    if (!canNotify) {
+      owlState.notifPermission = 'unsupported';
+      owlSave();
+      note.classList.add('is-muted');
+      note.textContent = '이 브라우저는 알림을 지원하지 않아. 대신 다음에 이 페이지를 열면 제일 위에 아침 한 줄이 도착해 있을게 🌰';
+      if (owlState.streak >= 3) $('notif-home-tip').hidden = false;
+      return;
+    }
+    var handled = false;
+    function after(perm) {
+      if (handled) return;
+      handled = true;
+      owlState.notifPermission = perm || 'default';
+      owlSave();
+      if (perm === 'granted') {
+        note.classList.remove('is-muted');
+        note.textContent = '좋아! 내일 아침에 이 기기로 이 고민 기준 한마디 보내줄게 🌰';
+      } else {
+        note.classList.add('is-muted');
+        note.textContent = '알림을 허락하지 않아서 보낼 수 없어. 대신 다음에 이 페이지를 열면 제일 위에 아침 한 줄이 도착해 있을게.';
+        if (owlState.streak >= 3) $('notif-home-tip').hidden = false;
+      }
+    }
+    try {
+      var r = Notification.requestPermission(after);
+      if (r && typeof r.then === 'function') r.then(after).catch(function () { after('default'); });
+    } catch (e) { after('default'); }
+  }
+  function owlMaybeNotify() {
+    try {
+      if (!('Notification' in window)) return;
+      if (Notification.permission !== 'granted') return;
+      var t = owlToday();
+      if (owlState.notifFiredDay === t) return;
+      var a = owlState.ask;
+      if (!a || !a.day || a.day >= t) return;
+      var m = owlMorningToday();
+      new Notification('밤송이 부엉이', { body: m.line, icon: 'assets/owl-avatar.png' });
+      owlState.notifFiredDay = t;
+      owlSave();
+    } catch (e) {}
+  }
+
+  function submitAsk(e) {
+    if (e && e.preventDefault) e.preventDefault();
+    var errBox = $('ask-error');
+    errBox.hidden = true; errBox.textContent = '';
+    var text = ($('ask-text').value || '').trim();
+    var date = ($('ask-date').value || '');
+    if (!askTopic) { errBox.textContent = '궁금한 주제를 하나 골라줘 (돈 · 일 · 연애 · 관계)'; errBox.hidden = false; return; }
+    if (!text) { errBox.textContent = '고민을 한 줄만 적어줘. 짧아도 괜찮아.'; errBox.hidden = false; try { $('ask-text').focus(); } catch (er) {} return; }
+    if (text.length > 200) text = text.slice(0, 200);
+    var a = owlBuildAnswer(askTopic, text, date || null);
+    a.day = owlToday();
+    a.createdAt = Date.now();
+    owlState.ask = a;
+    owlSave();
+    sajuTrack('cta_submit', { topic: a.topic, text_len: text.length, has_decision_date: !!date, d_day: (a.dd === null || a.dd === undefined) ? null : a.dd });
+    showAnswer(a);
+    renderOwlLoop();
+    maybeShowNotifPrompt();
+    var card = $('answer-card');
+    if (card && card.scrollIntoView) { try { card.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (er) { card.scrollIntoView(); } }
+  }
+  function owlPickMood(emoji) {
+    var rec = owlDayRec(owlToday());
+    var first = !rec.evening;
+    rec.evening = emoji;
+    if (first) {
+      owlState.chestnuts = (owlState.chestnuts || 0) + 1;
+      owlSave();
+      showToast('🌰 밤톨 1개 적립! (무료 보상)');
+    } else {
+      owlSave();
+    }
+    renderOwlLoop();
+  }
+  function owlMorningDone() {
+    var rec = owlDayRec(owlToday());
+    if (rec.morningSeen) return;
+    rec.morningSeen = true;
+    owlSave();
+    renderOwlLoop();
+    showToast('오늘의 한 줄 확인 완료 ✓');
+  }
+  function openAsk(scrollToLoop) {
+    askScrollBack = window.pageYOffset || 0;
+    renderAsk();
+    switchScreen('ask');
+    window.scrollTo(0, 0);
+    if (scrollToLoop) {
+      setTimeout(function () {
+        var lo = $('loop-card');
+        if (lo && lo.scrollIntoView) { try { lo.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (er) { lo.scrollIntoView(); } }
+      }, 80);
+    } else {
+      var hd = $('ask-title');
+      if (hd && hd.focus) { try { hd.focus({ preventScroll: true }); } catch (er) {} }
+    }
+  }
+  function closeAsk() {
+    switchScreen('result');
+    window.scrollTo(0, askScrollBack || 0);
+  }
+
+  function initOwl() {
+    askScreen = $('screen-ask');
+    window.sajuTrack = sajuTrack;
+    owlState = owlLoad();
+    owlTouchVisit();
+    var dt = $('ask-date');
+    if (dt) dt.min = owlToday();
+    on($('btn-cta'), 'click', function () { openAsk(false); });
+    on($('cta-daily'), 'click', function () { openAsk(true); });
+    on($('btn-ask-back'), 'click', closeAsk);
+    on($('ask-form'), 'submit', submitAsk);
+    var chips = document.querySelectorAll('.topic-chip');
+    for (var i = 0; i < chips.length; i++) {
+      (function (chip) {
+        on(chip, 'click', function () {
+          var k = chip.getAttribute('data-topic');
+          askTopic = (askTopic === k) ? '' : k;
+          updateAskChips();
+        });
+      })(chips[i]);
+    }
+    on($('ask-text'), 'input', updateAskCount);
+    on(dt, 'change', function () {
+      updateDdayChip();
+      if (dt.value) sajuTrack('decision_date_set', { d_day: owlDayDiff(owlToday(), dt.value) });
+    });
+    var eBtns = document.querySelectorAll('#emoji-row .emoji-btn');
+    for (var j = 0; j < eBtns.length; j++) {
+      (function (b) { on(b, 'click', function () { owlPickMood(b.getAttribute('data-mood')); }); })(eBtns[j]);
+    }
+    on($('btn-morning-done'), 'click', owlMorningDone);
+    on($('notif-yes'), 'click', function () { owlNotifReply('yes'); });
+    on($('notif-no'), 'click', function () { owlNotifReply('no'); });
+    renderAsk();
+    renderOwlLoop();
+    owlMaybeNotify();
+  }
+
   /* ══════════ 11. 초기화 ══════════ */
   function init() {
     nameInput = $('in-name');
@@ -3524,6 +4387,7 @@ body.shared-mode #btn-clear{ display:none !important; }
   }
 
   function bindEvents() {
+    initOwl();
     // 이벤트: 입력 변화
     on(yearSel, 'change', function () { clearError(); state.example = false; fillDays(); syncStateFromForm(); });
     on(monthSel, 'change', function () { clearError(); state.example = false; fillDays(); syncStateFromForm(); });
@@ -3626,7 +4490,9 @@ body.shared-mode #btn-clear{ display:none !important; }
       layoutChemNodes: layoutChemNodes,
       getState: function () { return state; }, getRes: function () { return currentRes; },
       getItems: function () { return currentItems; },
-      getMsgStyle: function () { return msgStyle; }, selectMsgStyle: selectMsgStyle
+      getMsgStyle: function () { return msgStyle; }, selectMsgStyle: selectMsgStyle,
+      getOwlState: function () { return owlState; }, owlBuildAnswer: owlBuildAnswer,
+      sajuTrack: sajuTrack, openAsk: openAsk, closeAsk: closeAsk
     };
   }
 

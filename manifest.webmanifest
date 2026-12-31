@@ -1,0 +1,16 @@
+{
+  "name": "2027 신년사주 · 내 귀인 찾기",
+  "short_name": "신년사주 2027",
+  "description": "밤송이 부엉이와 함께 보는 2027 신년사주 · 내 귀인 찾기 · 매일 아침 한 줄",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FBF6EE",
+  "theme_color": "#FBF6EE",
+  "icons": [
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "assets/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}
