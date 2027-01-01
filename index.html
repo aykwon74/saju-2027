@@ -2096,6 +2096,18 @@ body.shared-mode #cta-card{ display:none !important; }
     }
     return Math.min(s, 12);
   }
+  // 2027 케미 보정 상수
+  var CHEM_CHE_DAY = 5;        // 天乙貴人: 일지가 귀인 지지와 맞을 때 (한 방향당)
+  var CHEM_CHE_YEAR = 2.5;     // 天乙貴人: 띠(연지)가 맞을 때 — 일지의 절반
+  var CHEM_CHE_BOTH = 2;       // 天乙貴人: 양방향이면 추가 소폭
+  var CHEM_CLASH_SCALE = 0.9;  // 충·형·해·파 감점 완화
+  var CHEM_YEAR_SCALE = 0.8;   // 2027 정미년과 부딪히는 띠 감점 완화
+  var CHEM_FLOOR = 40;         // 가혹한 저점(10~35점) 제거
+  // 50점 기준선 위는 up배, 아래는 down배 — 아래쪽을 완만하게 압축해 중첩 감점을 완화한다
+  var CHEM_AXIS_X = { pivot: 14.7, up: 1.25, down: 0.33 };
+  var CHEM_AXIS_Y = { pivot: 0.2, up: 1.25, down: 0.33 };
+  // 天乙貴人(천을귀인) 표: 일간(0~9) → 귀인 지지(0~11) 두 개
+  var CHEONEUN = [[1, 7], [0, 8], [11, 9], [11, 9], [1, 7], [0, 8], [1, 7], [6, 2], [3, 5], [3, 5]];
   // 띠와 2027 정미년(미토)의 합·충 관계
   function year2027Res(yb) {
     var r = branchFlags(yb, 7);
@@ -2104,10 +2116,10 @@ body.shared-mode #cta-card{ display:none !important; }
     if (r.samhap) s += 4;
     if (r.banghap) s += 3;
     if (r.same) s += 2;
-    if (r.chung) s -= 5;
-    if (r.hyung) s -= 4;
-    if (r.hae) s -= 3;
-    if (r.pa) s -= 2;
+    if (r.chung) s -= 5 * CHEM_YEAR_SCALE;
+    if (r.hyung) s -= 4 * CHEM_YEAR_SCALE;
+    if (r.hae) s -= 3 * CHEM_YEAR_SCALE;
+    if (r.pa) s -= 2 * CHEM_YEAR_SCALE;
     return s;
   }
   var CHEM_TYPES = [
@@ -2130,6 +2142,9 @@ body.shared-mode #cta-card{ display:none !important; }
     if (x >= 50) return { key: 'rb', name: '일 파트너 구역' };
     return { key: 'lb', name: '거리 조절 구역' };
   }
+  function chemAxis(v, ax) {
+    return v >= ax.pivot ? 50 + (v - ax.pivot) * ax.up : 50 - (ax.pivot - v) * ax.down;
+  }
   // 두 사람의 2027 케미: X축 재물·일 시너지, Y축 마음·소통 케미, 총점(0~100)
   function chemCompute(A, B) {
     var x = 0, y = 0;
@@ -2144,14 +2159,15 @@ body.shared-mode #cta-card{ display:none !important; }
     else { y += 5; x += 3; }
 
     var r = branchFlags(A.db, B.db);
+    var kc = CHEM_CLASH_SCALE;
     if (r.yukhap) { x += 16; y += 20; }
     if (r.samhap) { x += 12; y += 12; }
     if (r.banghap) { x += 8; y += 6; }
     if (r.same) { x += 3; y += 5; }
-    if (r.chung) { x -= 14; y -= 10; }
-    if (r.hyung) { x -= 8; y -= 9; }
-    if (r.hae) { x -= 5; y -= 12; }
-    if (r.pa) { x -= 5; y -= 7; }
+    if (r.chung) { x -= 14 * kc; y -= 10 * kc; }
+    if (r.hyung) { x -= 8 * kc; y -= 9 * kc; }
+    if (r.hae) { x -= 5 * kc; y -= 12 * kc; }
+    if (r.pa) { x -= 5 * kc; y -= 7 * kc; }
 
     var rz = branchFlags(A.yb, B.yb);
     var xr = 0, yr = 0;
@@ -2159,10 +2175,10 @@ body.shared-mode #cta-card{ display:none !important; }
     if (rz.samhap) { xr += 10; yr += 10; }
     if (rz.banghap) { xr += 7; yr += 5; }
     if (rz.same) { xr += 2; yr += 4; }
-    if (rz.chung) { xr -= 12; yr -= 8; }
-    if (rz.hyung) { xr -= 7; yr -= 8; }
-    if (rz.hae) { xr -= 4; yr -= 10; }
-    if (rz.pa) { xr -= 4; yr -= 5; }
+    if (rz.chung) { xr -= 12 * kc; yr -= 8 * kc; }
+    if (rz.hyung) { xr -= 7 * kc; yr -= 8 * kc; }
+    if (rz.hae) { xr -= 4 * kc; yr -= 10 * kc; }
+    if (rz.pa) { xr -= 4 * kc; yr -= 5 * kc; }
     x += Math.round(xr / 2); y += Math.round(yr / 2);
 
     var comp = supplyScore(A, B) + supplyScore(B, A);
@@ -2171,9 +2187,18 @@ body.shared-mode #cta-card{ display:none !important; }
     var r27 = year2027Res(A.yb) + year2027Res(B.yb);
     x += r27; y += Math.round(r27 * 0.5);
 
-    var X = clamp(Math.round(50 + (x - 18) * 1.25), 8, 99);
-    var Y = clamp(Math.round(50 + (y - 8) * 1.25), 8, 99);
-    var total = clamp(Math.round((11 * X + 9 * Y) / 20), 10, 99);
+    // 天乙貴人(천을귀인): A 일간 기준 B의 일지·띠, B 일간 기준 A의 일지·띠
+    var eA = CHEONEUN[A.ds], eB = CHEONEUN[B.ds];
+    var cheDay = (eA.indexOf(B.db) !== -1 ? 1 : 0) + (eB.indexOf(A.db) !== -1 ? 1 : 0);
+    var cheYear = (eA.indexOf(B.yb) !== -1 ? 1 : 0) + (eB.indexOf(A.yb) !== -1 ? 1 : 0);
+    var dirAB = eA.indexOf(B.db) !== -1 || eA.indexOf(B.yb) !== -1;
+    var dirBA = eB.indexOf(A.db) !== -1 || eB.indexOf(A.yb) !== -1;
+    var che = CHEM_CHE_DAY * cheDay + CHEM_CHE_YEAR * cheYear + ((dirAB && dirBA) ? CHEM_CHE_BOTH : 0);
+    x += che; y += che;
+
+    var X = clamp(Math.round(chemAxis(x, CHEM_AXIS_X)), CHEM_FLOOR, 99);
+    var Y = clamp(Math.round(chemAxis(y, CHEM_AXIS_Y)), CHEM_FLOOR, 99);
+    var total = clamp(Math.round((11 * X + 9 * Y) / 20), CHEM_FLOOR, 99);
     var type = chemTypeOf(total);
     var band = chemBandOf(total);
     var q = chemQuad(X, Y);
@@ -2184,6 +2209,8 @@ body.shared-mode #cta-card{ display:none !important; }
     else if (r.banghap) line = '같은 편끼리 뭉치는 방합 — 같은 편이 되어 힘을 모으기 좋은 사이예요.';
     else if (rz.yukhap) line = '띠가 육합으로 잘 맞아 2027년에 특히 서로에게 힘이 되는 귀인 인연이에요.';
     else if (rz.samhap) line = '띠가 삼합으로 잘 맞아 함께 계획을 세우면 일이 술술 풀려요.';
+    else if (cheDay >= 1) line = '일간에 천을귀인이 자리해 — 곁에 있으면 힘이 되는 귀인 인연이에요.';
+    else if (cheYear >= 1) line = '띠에 천을귀인이 들어 — 은근히 서로를 챙겨 주게 되는 귀인 인연이에요.';
     else if (comp >= 12) line = '서로의 빈 기운을 채워 주는 보완 케미 — 같이 있으면 부족한 기운이 차올라요.';
     else if (st === 'gen') line = '나를 나타내는 기운(일간)이 서로 키워 주는 상생 — 한쪽이 키워 주고 한쪽이 빛나 주는 순한 케미예요.';
     else if (st === 'same') line = '나를 나타내는 기운(일간)이 같은 오행 — 생각의 결이 비슷해 통하는 게 빨라요.';
@@ -2207,7 +2234,7 @@ body.shared-mode #cta-card{ display:none !important; }
 
     return {
       total: total, x: X, y: Y, type: type, band: band, line: line, tip: tip, clash: clash,
-      quad: q.key, quadName: q.name, st: st, comp: comp
+      quad: q.key, quadName: q.name, st: st, comp: comp, che: che
     };
   }
 
